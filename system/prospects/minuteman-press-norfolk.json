@@ -1,0 +1,269 @@
+{
+  "slug": "minuteman-press-norfolk",
+  "client": {
+    "name": "Minuteman Press Norfolk",
+    "short": "Minuteman Press",
+    "suffix": "Norfolk",
+    "address": "259 West York St, Norfolk, VA"
+  },
+  "contact": { "name": "Jeffrey Patrick" },
+  "call": {
+    "dayLabel": "Wed, Dec 9",
+    "time": "4:30 PM ET",
+    "longLabel": "Wednesday, Dec 9 &middot; 4:30 PM ET"
+  },
+  "preparedDate": "December 5, 2026",
+  "scheduleUrl": "https://a-players.remotelatinos.com/schedule-call-rl-8188-pro",
+  "email": "esteban@remotelatinos.com",
+  "disclaimer": "Minuteman Press is a trademark of its owner. Remote Latinos is not affiliated with Minuteman Press International. Figures and terms reflect the Dec 5 call and are confirmed in the agreement.",
+
+  "hero": {
+    "headlineHtml": "Every quote that comes in should become a <em>job.</em>",
+    "subHtml": "You get 5&ndash;6 quote requests a day, and only 1&ndash;2 get a follow-up. We place a sales-minded specialist with near-native English on every quote &mdash; so the shop starts 2027 rolling, and you get your time back.",
+    "cta1": { "label": "See your two options", "href": "#options" },
+    "cta2": { "label": "Meet owners like you", "href": "#stories" },
+    "checklist": [
+      "3&ndash;5 finalists, each with a recorded video",
+      "A hire at work in 7&ndash;10 days",
+      "A real person on every call. AI stays behind the scenes."
+    ],
+    "priceLineHtml": "Managed from <b>$3,000/mo</b>, or a one-time direct-hire fee that starts with a <b>$1,000 deposit.</b>"
+  },
+
+  "roi": {
+    "badge": "Your numbers, from our call",
+    "title": "What the quote leak looks like",
+    "rows": [
+      { "lbl": "Quote requests a day", "val": "5&ndash;6" },
+      { "lbl": "Followed up today", "val": "1&ndash;2" },
+      { "lbl": "Left without a follow-up", "val": "3&ndash;5 a day" },
+      { "lbl": "Over 21 business days", "val": "63&ndash;105 quotes" },
+      { "lbl": "At your ~$500 average order", "val": "$31K&ndash;$52K / mo" }
+    ],
+    "highlight": { "lbl": "One more job a day is worth", "val": "~$10,500/mo" },
+    "foot": "Example math from the numbers you shared on Dec 5. It shows quoted work that never got a second touch &mdash; not guaranteed sales."
+  },
+
+  "stats": [
+    { "n": "2,000+", "l": "companies served" },
+    { "n": "1,300+", "l": "applicants vetted every month" },
+    { "n": "7&ndash;10 days", "l": "to a hire at work" },
+    { "n": "Under 4 days", "l": "to your shortlist" }
+  ],
+
+  "diagnosis": {
+    "title": "A great shop with a follow-up gap.",
+    "intro": "You've served the city for 30+ years and earned a Top Customer Service award. The work and the quotes are there &mdash; too few of them get a second call.",
+    "pains": [
+      { "h": "Quotes go cold.", "p": "5&ndash;6 requests a day, 1&ndash;2 followed up. Anyone ready to spend should become a closed deal." },
+      { "h": "Two people, too many hats.", "p": "Production, phones and email all land on the owner." },
+      { "h": "Your front desk is changing.", "p": "The main customer-service person is leaving; you may end up running the digital press yourself." },
+      { "h": "Your remote help can't talk to buyers.", "p": "The overseas team handles tasks, not customers." },
+      { "h": "Buyers want a real person.", "p": "AI calls didn't land, and schools treat them as a scam. A $3,000 buyer expects a pro on the phone." },
+      { "h": "Remote hires haven't stuck.", "p": "Each miss meant weeks of ramp time, then starting over." }
+    ],
+    "goal": "Start 2027 rolling, win bigger school and business accounts, and get your time back."
+  },
+
+  "matrix": {
+    "intro": "Each row shows whether it applies to both options, or the managed option only.",
+    "rows": [
+      { "today": "5&ndash;6 requests a day; 1&ndash;2 followed up", "want": "Every quote worked, every day", "do": "Specialist owns quote follow-up &mdash; \"Did you get the quote?\", revisions, and payment reminders with your QR code", "scope": "both", "promise": "Same-day touch is the standard, visible in a daily report" },
+      { "today": "Low conversion on quotes", "want": "More quotes turn into paid jobs", "do": "Weekly NEPQ Setter Lab coaching and call scripts for print buyers", "scope": "managed", "promise": "Quote-to-job baseline set at kickoff, reported every Friday" },
+      { "today": "Customers tune out call-center voices", "want": "A voice buyers trust on a $3,000 order", "do": "Near-native English screening: written test, recorded video, live interview", "scope": "both", "promise": "You hear every finalist on video before interviewing" },
+      { "today": "AI calls failed; schools think robocalls are a scam", "want": "A real human on every call", "do": "AI works behind the specialist only: hot-quote lists, call briefs, email drafts", "scope": "both", "promise": "No AI ever calls your customers" },
+      { "today": "Two people, too many roles", "want": "A clear seat with a clear day", "do": "Playbook built from the interview: time blocks, scripts, SOPs, scorecard", "scope": "managed", "promise": "Playbook ready before day one" },
+      { "today": "Customer-service lead is leaving now", "want": "Coverage, fast", "do": "First match in 1&ndash;3 days, then launch call and 30/60/90 plan", "scope": "both", "promise": "Shortlist in under 4 days" },
+      { "today": "Remote hires haven't panned out", "want": "A hire that sticks, or a fast fix", "do": "Coaching first; check-ins on days 1, 7, 14, 30, 45, 90", "scope": "managed", "promise": "Unlimited replacements at no cost while managed" },
+      { "today": "Wants bigger school and business accounts", "want": "Larger, repeat orders", "do": "Follow-ups after every packet drop, seasonal reorder calls, post-delivery \"anything else?\" calls", "scope": "both", "promise": "No packet drop goes without a follow-up call" },
+      { "today": "Wants time back", "want": "A seat that runs without the owner", "do": "Hire, pay, train and manage; owner reads a Friday report", "scope": "managed", "promise": "Your part: kickoff interview, finalist interviews, launch call" }
+    ]
+  },
+
+  "seat": {
+    "title": "Your Quote Follow-Up and Sales Specialist.",
+    "intro": "One person who owns every quote, from request to paid order &mdash; working your hours, 8:30 to 5 Eastern.",
+    "roleTitle": "Quote Follow-Up &amp; Sales Specialist",
+    "meta": "Full time &middot; 8:30&ndash;5 ET &middot; near-native English",
+    "owns": "Every quote request and revision &middot; every email in the shared inbox &middot; school and business follow-ups after packet drops &middot; stale-quote reactivation and seasonal reorders &middot; post-delivery check-ins",
+    "worksIn": ["Flex", "RingCentral", "GoToMyPC", "Email"],
+    "sellsLabel": "Sells what you print",
+    "sells": ["Branded apparel", "Promo products", "Business cards", "Banners &amp; signs", "EDDM postcards", "Calendars"],
+    "hireFor": ["Sales personality", "Builds rapport", "Organized", "Persistent"],
+    "day": [
+      { "t": "8:30&ndash;10:00", "d": "<b>Quote follow-ups.</b> \"Did you get the quote?\", revisions, payment reminders." },
+      { "t": "10:00&ndash;10:30", "d": "<b>Inbox.</b> Answer every email. Nothing missed." },
+      { "t": "10:30&ndash;12:00", "d": "<b>New requests.</b> Qualify quantity, deadline and budget, then hand off for quoting." },
+      { "t": "12:30&ndash;2:00", "d": "<b>Schools &amp; businesses.</b> Same-day calls after the rep's packet drops." },
+      { "t": "2:00&ndash;3:30", "d": "<b>Reactivation.</b> \"You asked about hats last week. Still need them?\"" },
+      { "t": "3:30&ndash;4:30", "d": "<b>Post-delivery calls.</b> \"How was everything? Anything else coming up?\"" },
+      { "t": "4:30&ndash;5:00", "d": "<b>Inbox sweep</b> and end-of-day report." }
+    ],
+    "dayNote": "A starting draft, finalized with you at kickoff &mdash; with the scorecard set together."
+  },
+
+  "stories": {
+    "intro": "Each story answers a worry from our call &mdash; and every quote is the owner's own words, on video.",
+    "items": [
+      {
+        "worry": "A local shop that needed its phones covered",
+        "quote": "25 out of 10.",
+        "body": "Russell built a 6-person remote call center &mdash; one hire now runs it. When the first hire wasn't a fit, we swapped at no extra cost. He calls it \"huge peace of mind.\"",
+        "stats": [
+          { "sn": "6", "sl": "people in the call center" },
+          { "sn": "2+ yrs", "sl": "working with us" },
+          { "sn": "$0", "sl": "to swap the first hire" }
+        ],
+        "who": "Russell Peach",
+        "whoSub": "Peach Painting &amp; Flooring, Tampa, FL",
+        "link": { "label": "Watch Russell's story", "href": "https://youtu.be/Ejszsnuh7FI" }
+      },
+      {
+        "worry": "Losing your customer-service lead",
+        "quote": "From hire to team lead.",
+        "body": "DripJobs hired a customer-service rep through us. About a year later, that hire leads their customer-success team. Danielle Walls calls her a \"right-hand woman.\"",
+        "stats": [],
+        "who": "Danielle Walls",
+        "whoSub": "DripJobs",
+        "link": { "label": "Watch the DripJobs story", "href": "https://www.youtube.com/watch?v=E8ryq49D_ns" }
+      },
+      {
+        "worry": "Will customers trust the voice?",
+        "quote": "You guys have 100% helped us scale.",
+        "body": "Jordan tried 3 companies before. We grade candidates' English &mdash; accent included &mdash; before they meet the owner. After 5 hires, he says it saved \"hundreds of hours.\"",
+        "stats": [],
+        "who": "Jordan Lung",
+        "whoSub": "TradeUp Marketing, Tampa, FL",
+        "link": { "label": "Read Jordan's case study", "href": "https://www.remotelatinos.com/case-studies/jordan-lung-five-remote-hires" }
+      },
+      {
+        "worry": "Remote hires take too long to ramp",
+        "quote": "Fully effective in 2 weeks, 3 weeks.",
+        "body": "Tam was told to expect 6 months of ramp time. It took weeks.",
+        "stats": [],
+        "who": "Tam",
+        "whoSub": "Million Dollar Agent",
+        "link": { "label": "Watch Tam's story", "href": "https://youtu.be/IKdITo03DFk" }
+      },
+      {
+        "worry": "You've been burned before",
+        "quote": "By far the best experience.",
+        "body": "Ed used remote assistants on and off for 12 years &mdash; 7 or 8 hires. His first candidate with us was swapped fast when it wasn't right.",
+        "stats": [],
+        "who": "Ed",
+        "whoSub": "business owner",
+        "link": { "label": "Watch Ed's story", "href": "https://youtu.be/11DiGka53ks" }
+      }
+    ],
+    "coach": "The weekly Setter Lab is run by an appointment setter we recruited from Realtor.com."
+  },
+
+  "options": {
+    "intro": "Same hunt, same finalists. The difference is who runs the seat after day one.",
+    "plans": [
+      {
+        "feat": true,
+        "tag": "Most hands-off",
+        "title": "Talent Hunt Pro <br>&middot; fully managed",
+        "sum": "We hunt, hire, train, pay and manage the specialist.",
+        "amt": "$3,000",
+        "per": "/mo &middot; minimum, all in",
+        "note": "Includes the specialist's pay. <b>90-day start: $9,000</b> for the first 3 months, then month to month.",
+        "btn": "Pick this on Wednesday's call",
+        "btnStyle": "primary",
+        "feats": [
+          { "type": "ck", "text": "Hunt: 3&ndash;5 finalists, each with a recorded video and a brief" },
+          { "type": "ck", "text": "Near-native English screening" },
+          { "type": "ck", "text": "Headhunting from similar businesses" },
+          { "type": "ck", "text": "Interview support: sit in, flag red flags, check references" },
+          { "type": "ck", "text": "Operator Playbook: SOPs, scripts, scorecard, 30/60/90 plan" },
+          { "type": "ck", "text": "Payroll for the specialist" },
+          { "type": "ck", "text": "Weekly NEPQ Setter Lab sales coaching" },
+          { "type": "ck", "text": "Weekly AI training" },
+          { "type": "ck", "text": "KPI scorecard and a Friday report" },
+          { "type": "ck", "text": "Account manager: check-ins on days 1, 7, 14, 30, 45 and 90" },
+          { "type": "ck", "text": "A-Player Insurance: unlimited replacements while managed" },
+          { "type": "ck", "text": "Operator Circle mastermind with weekly office hours" }
+        ]
+      },
+      {
+        "feat": false,
+        "tag": "",
+        "title": "Talent Hunt <br>&middot; direct hire",
+        "sum": "We find and vet the specialist. You hire, pay and manage.",
+        "amt": "$3,500&ndash;$4,000",
+        "per": "one-time fee",
+        "note": "Estimated for this seat &mdash; 20&ndash;30% of first-year salary, set by the talent chosen. <b>$1,000 deposit</b> starts the hunt; balance on launch day. Specialist pay typically $6&ndash;$9/hr (up to $10/hr for top talent), paid directly by you.",
+        "btn": "Pick this on Wednesday's call",
+        "btnStyle": "dark",
+        "feats": [
+          { "type": "ck", "text": "Hunt: 3&ndash;5 finalists, each with a recorded video and a brief" },
+          { "type": "ck", "text": "Near-native English screening" },
+          { "type": "ck", "text": "Headhunting from similar businesses" },
+          { "type": "ck", "text": "Interview support: red flags and reference checks" },
+          { "type": "ck", "text": "Onboarding presentation with a 30/60/90 plan" },
+          { "type": "ck", "text": "6-month replacement guarantee" },
+          { "type": "no", "text": "Day-to-day management, training and payroll stay with you" }
+        ]
+      }
+    ],
+    "addon": {
+      "title": "AI agent crew",
+      "was": "$3,000",
+      "now": "$1,500",
+      "per": "one time",
+      "sum": "Either option. Four agents work behind the specialist &mdash; built in Grok and Claude on a second brain of your shop's info. They never call a customer. You pay for your own tool plans.",
+      "agents": [
+        { "an": "Hot Quote Finder", "ad": "Every morning, the hottest open quotes, ranked." },
+        { "an": "Pre-Call Brief", "ad": "Who the buyer is, what they quoted, what to ask." },
+        { "an": "Message Drafter", "ad": "Follow-up emails and texts in your voice, ready to send." },
+        { "an": "Accountability Tracker", "ad": "Logs every touch so no quote slips." }
+      ],
+      "note": "Prices as discussed on the Dec 5 call; final terms are set in the agreement."
+    }
+  },
+
+  "cost": {
+    "title": "What this seat costs in year one.",
+    "cols": ["", "Local hire, experienced", "Local hire, entry level", "Talent Hunt Pro, managed", "Talent Hunt, direct hire"],
+    "featCol": 3,
+    "rows": [
+      ["Year-one cost", "$65,000&ndash;$68,000 salary", "$32,000&ndash;$35,000 salary", "$36,000 all in", "$15,980&ndash;$24,800 (fee + pay)"],
+      ["Who manages", "You", "You", "We do", "You"],
+      ["Training", "You", "You", "Weekly sales and AI training", "30/60/90 onboarding plan"],
+      ["If it doesn't work", "Start over", "Start over", "Unlimited replacements", "Free replacement in the first 6 months"],
+      ["In-person packet drops", "Yes", "Yes", "No, remote seat", "No, remote seat"],
+      ["Time to start", "Your own search", "Your own search", "Hire at work in 7&ndash;10 days", "Hire at work in 7&ndash;10 days"]
+    ],
+    "foot": "Local salaries are estimates from the call, salary only. Direct hire assumes full time (40 hours &times; 52 weeks) at $6&ndash;$10/hr plus the estimated fee. Pro assumes 12 months at the $3,000 minimum."
+  },
+
+  "steps": [
+    { "h": "Wednesday's call", "p": "Dec 9 at 4:30 PM ET. Bring your team member. Every question answered; you pick an option." },
+    { "h": "Kickoff interview", "p": "We learn the shop, buyers and quotes, then write the playbook." },
+    { "h": "The hunt", "p": "3&ndash;5 finalists, each with a video; you interview with the team in the room." },
+    { "h": "Launch", "p": "Onboarding, a 30/60/90 plan, and the specialist working in 7&ndash;10 days." }
+  ],
+
+  "why": {
+    "bodyHtml": [
+      "Our first client was <b>HighLevel</b> &mdash; we placed its 37th employee. Since then, we've served <b>2,000+ companies.</b>",
+      "We also headhunt: going after people already doing the job at similar businesses, the way we did for a roofing client."
+    ],
+    "faq": [
+      { "q": "Will my customers trust the voice on the phone?", "a": "We screen for near-native English with a written test, a recorded video and a live interview. You hear every finalist on video before meeting them. If a voice isn't right, you pass and we keep hunting." },
+      { "q": "Can they work in Flex, RingCentral and GoToMyPC?", "a": "Yes &mdash; the specialist is trained on those tools during onboarding." },
+      { "q": "Will AI ever call my customers?", "a": "No. A person makes every call; AI only builds lists, briefs and drafts." },
+      { "q": "Can they do packet drops?", "a": "No. The seat is remote. Your field rep drops packets; the specialist follows up the same day." },
+      { "q": "What's due up front?", "a": "Managed: $3,000 a month with a 90-day start; the first invoice is confirmed on Wednesday's call. Direct hire: $1,000 deposit starts the hunt; balance due on launch day." },
+      { "q": "What if it doesn't work out?", "a": "Managed: we coach first, then replace at no cost as often as needed. Direct hire: free replacement in the first 6 months." },
+      { "q": "Can my team member join Wednesday's call?", "a": "Yes &mdash; bring them, since they'll work closest to the specialist." }
+    ]
+  },
+
+  "finalCta": {
+    "title": "Let's turn your quotes into jobs.",
+    "body": "See you Wednesday, December 9, at 4:30 PM Eastern. We lock the option, the start date and the hunt. Bring your team member and your questions.",
+    "btn": "Confirm Wednesday's call"
+  }
+}

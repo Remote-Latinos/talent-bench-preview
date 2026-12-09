@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Minuteman Press × Remote Latinos</title>
+<meta name="claude:search" content="A co-branded pre-call sales offer page from Remote Latinos, prepared for one prospect (Jeffrey Patrick at Minuteman Press Norfolk) before a scheduled call. It diagnoses a quote-follow-up gap, shows the specialist role, owner testimonials, two pricing options and a year-one cost comparison. Editorial premium landing page with a deep aubergine hero, warm paper, a serif display face and a purple brand accent." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   Co-branded offer page — single committed light world.
+   Layout: warm-paper editorial column; one deep-aubergine hero
+   and alternating bands; hairline ledgers instead of SaaS cards.
+   ============================================================ */
+:root{
+  --ink:#1C0A24;          /* near-black aubergine — primary text */
+  --ink-2:#5B4A66;        /* purple-tinted secondary text (not slate) */
+  --paper:#FBF7F3;        /* warm bone — base surface */
+  --paper-2:#F2EAF0;      /* soft lilac panel */
+  --aubergine:#230733;    /* deep surface: hero + dark bands */
+  --royal:#4A0A6E;        /* royal purple — structure */
+  --purple:#8A1CC0;       /* vivid RL accent */
+  --magenta:#DB0154;      /* rare highlight: eyebrows, badges */
+  --line:rgba(28,10,36,.14);
+  --line-soft:rgba(28,10,36,.08);
+  --line-on-dark:rgba(255,255,255,.16);
+  --ink-on-dark:#F4ECF4;
+  --ink-2-on-dark:#C6B2CE;
+  --ok:#1F7A54;
+  --font-display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- primitives ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+section{padding:88px 0}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:400}
+p{margin:0}
+a{color:inherit}
+.display{font-family:var(--font-display);font-weight:400;line-height:1.04;letter-spacing:-.01em}
+.display em{font-style:italic}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--magenta);margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--magenta);display:inline-block}
+.eyebrow .num{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.on-dark .eyebrow{color:#FF6FA3}
+.on-dark .eyebrow::before{background:#FF6FA3}
+.on-dark .eyebrow .num{color:var(--ink-2-on-dark)}
+
+.h-lead{font-size:clamp(34px,5vw,58px)}
+.h-sec{font-size:clamp(30px,4.2vw,46px);margin-bottom:18px}
+.sub{color:var(--ink-2);font-size:19px;max-width:56ch}
+.on-dark{background:var(--aubergine);color:var(--ink-on-dark)}
+.on-dark .sub{color:var(--ink-2-on-dark)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-weight:600;font-size:15.5px;letter-spacing:.01em;
+  padding:15px 26px;border-radius:2px;text-decoration:none;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  border:1.5px solid transparent;cursor:pointer;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--purple);color:#fff}
+.btn-primary:hover{background:#9B2DD6}
+.btn-ghost{background:transparent;border-color:var(--line-on-dark);color:var(--ink-on-dark)}
+.btn-ghost:hover{border-color:var(--ink-on-dark)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:#34123F}
+.btn-arrow{font-size:1.1em;line-height:1}
+:focus-visible{outline:2.5px solid var(--purple);outline-offset:3px;border-radius:2px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(251,247,243,.86);
+  backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line-soft);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.cobrand{display:flex;align-items:center;gap:16px;font-weight:600}
+.mark{display:flex;align-items:center;gap:9px}
+.mono-r{
+  width:30px;height:30px;border-radius:50%;color:#fff;
+  display:grid;place-items:center;font-family:var(--font-display);font-size:20px;line-height:1;
+  background:linear-gradient(135deg,#8A1CC0,#4A0A6E);
+}
+.wordmark{font-size:15px;letter-spacing:.01em;white-space:nowrap}
+.wordmark small{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.cross{color:var(--ink-2);font-size:15px}
+.client-mark{font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.client-mark b{font-weight:700}
+.call-pill{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  border:1.5px solid var(--line);border-radius:100px;padding:8px 15px;
+  font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;
+}
+.call-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--magenta)}
+.call-pill:hover{border-color:var(--purple)}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 92px}
+.hero .prep{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2-on-dark);margin-bottom:26px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:start}
+.hero h1{margin-bottom:22px}
+.hero .sub{font-size:20px;margin-bottom:26px}
+.callline{font-size:14.5px;color:var(--ink-2-on-dark);margin-bottom:28px}
+.callline b{color:var(--ink-on-dark);font-weight:600}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.checklist{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:13px}
+.checklist li{display:flex;gap:13px;align-items:flex-start;font-size:15.5px;color:var(--ink-on-dark)}
+.checklist .ck{flex:none;width:21px;height:21px;border-radius:50%;border:1.5px solid #FF6FA3;color:#FF6FA3;display:grid;place-items:center;font-size:12px;margin-top:2px}
+.priceline{font-size:14px;color:var(--ink-2-on-dark);border-top:1px solid var(--line-on-dark);padding-top:22px;max-width:46ch}
+.priceline b{color:var(--ink-on-dark);font-weight:600}
+
+/* ROI leak card */
+.leak{background:var(--paper);color:var(--ink);border-radius:4px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(0,0,0,.6)}
+.leak-head{padding:22px 26px;border-bottom:1px solid var(--line)}
+.leak-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--magenta);margin-bottom:9px}
+.leak-head h3{font-family:var(--font-display);font-size:26px}
+.leak-rows{padding:8px 26px 10px}
+.leak-row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.leak-row:last-child{border-bottom:none}
+.leak-row .lbl{color:var(--ink-2);font-size:14.5px;max-width:60%}
+.leak-row .val{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.leak-row.hl{margin:4px -26px 0;padding:16px 26px;background:var(--ink);color:var(--ink-on-dark);border:none}
+.leak-row.hl .lbl{color:var(--ink-2-on-dark)}
+.leak-row.hl .val{font-family:var(--font-display);font-size:26px;color:#fff}
+.leak-foot{padding:16px 26px 20px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+
+/* ---------- stats strip ---------- */
+.stats{background:var(--paper-2);padding:52px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.stat .n{font-family:var(--font-display);font-size:clamp(38px,4.5vw,54px);line-height:1;color:var(--royal)}
+.stat .l{font-size:14px;color:var(--ink-2);margin-top:8px;max-width:20ch}
+.stats-grid .stat{position:relative;padding-left:26px}
+.stats-grid .stat::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:2px;background:var(--purple);opacity:.45}
+
+/* ---------- pains ---------- */
+.intro-line{font-size:19px;color:var(--ink-2);max-width:62ch;margin-bottom:46px}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.pain{background:var(--paper);padding:28px 26px}
+.pain h3{font-family:var(--font-display);font-size:24px;margin-bottom:9px;line-height:1.08}
+.pain p{font-size:15px;color:var(--ink-2)}
+.goal{margin-top:34px;background:var(--ink);color:var(--ink-on-dark);padding:30px 34px;border-radius:4px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.goal .eyebrow{color:#FF6FA3;margin:0}
+.goal .eyebrow::before{background:#FF6FA3}
+.goal p{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);line-height:1.12;flex:1;min-width:280px}
+
+/* ---------- problem → promise ---------- */
+.matrix{display:grid;gap:14px}
+.mrow{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper);
+}
+.mcell{padding:20px 22px;border-right:1px solid var(--line-soft)}
+.mcell:last-child{border-right:none}
+.mcell .cap{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:9px}
+.mcell.today .cap{color:var(--magenta)}
+.mcell.promise{background:var(--paper-2)}
+.mcell p{font-size:14.5px}
+.mcell.promise p{font-weight:500}
+.scope{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:4px 11px;border-radius:100px;border:1px solid var(--line)}
+.scope.both{color:var(--royal);border-color:rgba(74,10,110,.3);background:rgba(74,10,110,.06)}
+.scope.managed{color:var(--magenta);border-color:rgba(219,1,84,.3);background:rgba(219,1,84,.06)}
+
+/* ---------- the seat ---------- */
+.seat{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.seat-card{border:1px solid var(--line);border-radius:4px;background:var(--paper);overflow:hidden}
+.seat-card .sc-head{padding:24px 26px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.seat-card .sc-head h3{font-family:var(--font-display);font-size:28px;line-height:1.05}
+.seat-card .sc-head .meta{font-size:13.5px;color:var(--ink-2);margin-top:8px;letter-spacing:.01em}
+.sc-block{padding:20px 26px;border-bottom:1px solid var(--line-soft)}
+.sc-block:last-child{border-bottom:none}
+.sc-block .k{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta);margin-bottom:11px}
+.sc-block p{font-size:15px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:100px;background:var(--paper)}
+.day{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.day li:last-child{border-bottom:none}
+.day .t{font-variant-numeric:tabular-nums;font-weight:600;font-size:14.5px;color:var(--royal)}
+.day .d{font-size:15px;color:var(--ink-2)}
+.day .d b{color:var(--ink);font-weight:600}
+.foot-note{font-size:13px;color:var(--ink-2);margin-top:18px;font-style:italic}
+
+/* ---------- testimonials ---------- */
+.stories{background:var(--paper-2)}
+.story-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:8px}
+.story{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:28px 28px 24px;display:flex;flex-direction:column}
+.story .worry{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:16px}
+.story .quote{font-family:var(--font-display);font-size:29px;line-height:1.1;margin-bottom:16px}
+.story .quote::before{content:"\201C"}
+.story .quote::after{content:"\201D"}
+.story .body{font-size:14.5px;color:var(--ink-2);margin-bottom:18px;flex:1}
+.story .who{font-weight:600;font-size:14.5px}
+.story .who span{color:var(--ink-2);font-weight:400}
+.story-stats{display:flex;gap:22px;margin:16px 0 4px;flex-wrap:wrap}
+.story-stats div .sn{font-family:var(--font-display);font-size:26px;color:var(--royal);line-height:1}
+.story-stats div .sl{font-size:12px;color:var(--ink-2)}
+.story .link{margin-top:16px;font-size:14px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;gap:7px;align-items:center}
+.story .link:hover{text-decoration:underline}
+.coach{margin-top:22px;border:1px solid var(--line);border-radius:4px;padding:22px 26px;background:var(--paper);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.coach .k{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta);white-space:nowrap}
+.coach p{font-size:15px;color:var(--ink-2)}
+
+/* ---------- pricing ---------- */
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:10px}
+.plan{border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:30px 30px 34px;display:flex;flex-direction:column;position:relative}
+.plan.feat{border-color:var(--royal);box-shadow:0 24px 60px -45px rgba(74,10,110,.8)}
+.plan .tag{position:absolute;top:-12px;left:28px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--magenta);color:#fff;padding:5px 13px;border-radius:100px}
+.plan h3{font-family:var(--font-display);font-size:30px;line-height:1.04;margin-bottom:8px}
+.plan .psum{font-size:14.5px;color:var(--ink-2);margin-bottom:22px;min-height:44px}
+.plan .price{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line-soft);padding-top:20px}
+.plan .price .amt{font-family:var(--font-display);font-size:42px;line-height:1;color:var(--ink)}
+.plan .price .per{font-size:15px;color:var(--ink-2)}
+.plan .pnote{font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.5}
+.plan .pnote b{color:var(--ink);font-weight:600}
+.plan .btn{margin:22px 0 24px;justify-content:center}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.feats li{display:flex;gap:11px;font-size:14.5px;align-items:flex-start}
+.feats .ck{flex:none;width:19px;height:19px;border-radius:50%;background:rgba(31,122,84,.12);color:var(--ok);display:grid;place-items:center;font-size:11px;margin-top:2px}
+.feats .no{flex:none;width:19px;height:19px;border-radius:50%;background:rgba(28,10,36,.07);color:var(--ink-2);display:grid;place-items:center;font-size:11px;margin-top:2px}
+.feats li.excl{color:var(--ink-2)}
+.addon{margin-top:20px;background:var(--ink);color:var(--ink-on-dark);border-radius:4px;padding:32px 34px}
+.addon-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.addon-top h3{font-family:var(--font-display);font-size:28px}
+.addon-price{white-space:nowrap}
+.addon-price .was{text-decoration:line-through;color:var(--ink-2-on-dark);font-size:17px;margin-right:8px}
+.addon-price .now{font-family:var(--font-display);font-size:32px}
+.addon-price .per{font-size:13px;color:var(--ink-2-on-dark)}
+.addon>p{color:var(--ink-2-on-dark);font-size:14.5px;max-width:70ch;margin-bottom:22px}
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-on-dark);border:1px solid var(--line-on-dark);border-radius:3px;overflow:hidden}
+.agent{background:var(--aubergine);padding:18px 18px}
+.agent .an{font-weight:600;font-size:14.5px;margin-bottom:7px;color:#fff}
+.agent .ad{font-size:13px;color:var(--ink-2-on-dark);line-height:1.45}
+.addon .pnote{font-size:12.5px;color:var(--ink-2-on-dark);margin-top:16px;font-style:italic}
+
+/* ---------- cost table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+table.cost{width:100%;border-collapse:collapse;min-width:720px;background:var(--paper)}
+table.cost th,table.cost td{text-align:left;padding:17px 20px;border-bottom:1px solid var(--line-soft);font-size:14.5px;vertical-align:top}
+table.cost thead th{background:var(--paper-2);font-size:13px;font-weight:600;letter-spacing:.02em}
+table.cost thead th.feat{color:var(--royal)}
+table.cost tbody th{font-weight:600;color:var(--ink-2);font-size:13px;letter-spacing:.02em;width:150px;background:var(--paper-2)}
+table.cost td.feat{background:rgba(74,10,110,.045);font-weight:600;color:var(--ink)}
+table.cost tr:last-child th,table.cost tr:last-child td{border-bottom:none}
+.tfoot-note{font-size:13px;color:var(--ink-2);margin-top:16px;line-height:1.55}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.step{background:var(--paper);padding:28px 24px}
+.step .sn{font-family:var(--font-display);font-size:40px;color:var(--purple);line-height:1;margin-bottom:14px}
+.step h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--ink-2)}
+
+/* ---------- why + faq ---------- */
+.why{background:var(--paper-2)}
+.why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:start}
+.why-body p{font-size:17px;color:var(--ink-2);margin-bottom:18px}
+.why-body p b{color:var(--ink);font-weight:600}
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:19px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{flex:none;width:22px;height:22px;position:relative;transition:transform .2s}
+.faq summary .ic::before,.faq summary .ic::after{content:"";position:absolute;background:var(--purple);transition:opacity .2s}
+.faq summary .ic::before{top:10px;left:3px;right:3px;height:2px}
+.faq summary .ic::after{left:10px;top:3px;bottom:3px;width:2px}
+.faq details[open] summary .ic::after{opacity:0}
+.faq details[open] summary .ic{transform:rotate(180deg)}
+.faq .ans{padding:0 0 22px;font-size:15.5px;color:var(--ink-2);max-width:68ch}
+
+/* ---------- final cta ---------- */
+.final{text-align:center}
+.final h2{font-size:clamp(34px,5vw,56px);margin-bottom:20px}
+.final p{font-size:19px;color:var(--ink-2-on-dark);max-width:60ch;margin:0 auto 32px}
+.final .cta-row{justify-content:center;margin-bottom:24px}
+.final .sched{font-size:14.5px}
+.final .sched a{color:#FF6FA3;font-weight:600}
+.final .email{font-size:14.5px;color:var(--ink-2-on-dark);margin-top:10px}
+.final .email a{color:var(--ink-on-dark);font-weight:600}
+
+/* ---------- footer ---------- */
+footer{background:var(--aubergine);color:var(--ink-2-on-dark);padding:48px 0 54px;border-top:1px solid var(--line-on-dark)}
+.foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.foot-cobrand{display:flex;align-items:center;gap:14px;color:var(--ink-on-dark);font-weight:600}
+.foot-cobrand .mono-r{width:28px;height:28px;font-size:18px}
+.foot-meta{font-size:13.5px;line-height:1.7;text-align:right}
+.foot-meta a{color:var(--ink-on-dark);font-weight:600;text-decoration:none}
+.disclaimer{margin-top:36px;padding-top:22px;border-top:1px solid var(--line-on-dark);font-size:12px;color:var(--ink-2-on-dark);line-height:1.6}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-grid,.seat,.why-grid{grid-template-columns:1fr;gap:40px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:28px 20px}
+  .pain-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .story-grid,.plans{grid-template-columns:1fr}
+  .agents{grid-template-columns:repeat(2,1fr)}
+  .mrow{grid-template-columns:1fr 1fr}
+  .mcell{border-bottom:1px solid var(--line-soft)}
+  .foot-meta{text-align:left}
+}
+@media (max-width:560px){
+  section{padding:62px 0}
+  .wrap{padding:0 18px}
+  .pain-grid,.steps,.stats-grid,.agents{grid-template-columns:1fr}
+  .mrow{grid-template-columns:1fr}
+  .mcell{border-right:none}
+  .day li{grid-template-columns:1fr;gap:3px}
+  .foot-grid{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="cobrand">
+      <span class="mark">
+        <span class="mono-r">R</span>
+        <span class="wordmark">Remote Latinos<small>Talent Hunt</small></span>
+      </span>
+      <span class="cross">&times;</span>
+      <span class="client-mark"><b>Minuteman Press</b> Norfolk</span>
+    </div>
+    <a class="call-pill" href="#next"><span class="dot"></span> Wed, Dec 9 &middot; 4:30 PM ET</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero on-dark">
+  <div class="wrap">
+    <p class="prep">Prepared for Jeffrey Patrick &middot; Minuteman Press Norfolk</p>
+    <div class="hero-grid">
+      <div>
+        <h1 class="display h-lead">Every quote that comes in should become a <em>job.</em></h1>
+        <p class="sub">You get 5&ndash;6 quote requests a day, and only 1&ndash;2 get a follow-up. We place a sales-minded specialist with near-native English on every quote &mdash; so the shop starts 2027 rolling, and you get your time back.</p>
+        <p class="callline">Our follow-up call: <b>Wednesday, Dec 9 &middot; 4:30 PM ET</b></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#options">See your two options <span class="btn-arrow">&rarr;</span></a>
+          <a class="btn btn-ghost" href="#stories">Meet owners like you</a>
+        </div>
+        <ul class="checklist">
+          <li><span class="ck">&check;</span> 3&ndash;5 finalists, each with a recorded video</li>
+          <li><span class="ck">&check;</span> A hire at work in 7&ndash;10 days</li>
+          <li><span class="ck">&check;</span> A real person on every call. AI stays behind the scenes.</li>
+        </ul>
+        <p class="priceline">Managed from <b>$3,000/mo</b>, or a one-time direct-hire fee that starts with a <b>$1,000 deposit.</b></p>
+      </div>
+
+      <!-- ROI leak card -->
+      <aside class="leak">
+        <div class="leak-head">
+          <span class="leak-badge">Your numbers, from our call</span>
+          <h3 class="display">What the quote leak looks like</h3>
+        </div>
+        <div class="leak-rows">
+          <div class="leak-row"><span class="lbl">Quote requests a day</span><span class="val">5&ndash;6</span></div>
+          <div class="leak-row"><span class="lbl">Followed up today</span><span class="val">1&ndash;2</span></div>
+          <div class="leak-row"><span class="lbl">Left without a follow-up</span><span class="val">3&ndash;5 a day</span></div>
+          <div class="leak-row"><span class="lbl">Over 21 business days</span><span class="val">63&ndash;105 quotes</span></div>
+          <div class="leak-row"><span class="lbl">At your ~$500 average order</span><span class="val">$31K&ndash;$52K / mo</span></div>
+          <div class="leak-row hl"><span class="lbl">One more job a day is worth</span><span class="val">~$10,500/mo</span></div>
+        </div>
+        <p class="leak-foot">Example math from the numbers you shared on Dec 5. It shows quoted work that never got a second touch &mdash; not guaranteed sales.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS STRIP ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="n">2,000+</div><div class="l">companies served</div></div>
+      <div class="stat"><div class="n">1,300+</div><div class="l">applicants vetted every month</div></div>
+      <div class="stat"><div class="n">7&ndash;10 days</div><div class="l">to a hire at work</div></div>
+      <div class="stat"><div class="n">Under 4 days</div><div class="l">to your shortlist</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU TOLD US ============ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow"><span class="num">01</span> What you told us</span>
+    <h2 class="display h-sec">A great shop with a follow-up gap.</h2>
+    <p class="intro-line">You've served the city for 30+ years and earned a Top Customer Service award. The work and the quotes are there &mdash; too few of them get a second call.</p>
+    <div class="pain-grid">
+      <div class="pain"><h3>Quotes go cold.</h3><p>5&ndash;6 requests a day, 1&ndash;2 followed up. Anyone ready to spend should become a closed deal.</p></div>
+      <div class="pain"><h3>Two people, too many hats.</h3><p>Production, phones and email all land on the owner.</p></div>
+      <div class="pain"><h3>Your front desk is changing.</h3><p>The main customer-service person is leaving; you may end up running the digital press yourself.</p></div>
+      <div class="pain"><h3>Your remote help can't talk to buyers.</h3><p>The overseas team handles tasks, not customers.</p></div>
+      <div class="pain"><h3>Buyers want a real person.</h3><p>AI calls didn't land, and schools treat them as a scam. A $3,000 buyer expects a pro on the phone.</p></div>
+      <div class="pain"><h3>Remote hires haven't stuck.</h3><p>Each miss meant weeks of ramp time, then starting over.</p></div>
+    </div>
+    <div class="goal">
+      <span class="eyebrow">Your goal</span>
+      <p class="display">Start 2027 rolling, win bigger school and business accounts, and get your time back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM TO PROMISE ============ -->
+<section style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow"><span class="num">02</span> Problem to promise</span>
+    <h2 class="display h-sec">Every problem you named, matched to what we do about it.</h2>
+    <p class="intro-line">Each row shows whether it applies to both options, or the managed option only.</p>
+    <div class="matrix">
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>5&ndash;6 requests a day; 1&ndash;2 followed up</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>Every quote worked, every day</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>Specialist owns quote follow-up &mdash; "Did you get the quote?", revisions, and payment reminders with your QR code</p><span class="scope both">Both options</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>Same-day touch is the standard, visible in a daily report</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>Low conversion on quotes</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>More quotes turn into paid jobs</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>Weekly NEPQ Setter Lab coaching and call scripts for print buyers</p><span class="scope managed">Managed only</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>Quote-to-job baseline set at kickoff, reported every Friday</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>Customers tune out call-center voices</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>A voice buyers trust on a $3,000 order</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>Near-native English screening: written test, recorded video, live interview</p><span class="scope both">Both options</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>You hear every finalist on video before interviewing</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>AI calls failed; schools think robocalls are a scam</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>A real human on every call</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>AI works behind the specialist only: hot-quote lists, call briefs, email drafts</p><span class="scope both">Both options</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>No AI ever calls your customers</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>Two people, too many roles</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>A clear seat with a clear day</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>Playbook built from the interview: time blocks, scripts, SOPs, scorecard</p><span class="scope managed">Managed only</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>Playbook ready before day one</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>Customer-service lead is leaving now</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>Coverage, fast</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>First match in 1&ndash;3 days, then launch call and 30/60/90 plan</p><span class="scope both">Both options</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>Shortlist in under 4 days</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>Remote hires haven't panned out</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>A hire that sticks, or a fast fix</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>Coaching first; check-ins on days 1, 7, 14, 30, 45, 90</p><span class="scope managed">Managed only</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>Unlimited replacements at no cost while managed</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>Wants bigger school and business accounts</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>Larger, repeat orders</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>Follow-ups after every packet drop, seasonal reorder calls, post-delivery "anything else?" calls</p><span class="scope both">Both options</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>No packet drop goes without a follow-up call</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mcell today"><div class="cap">Today</div><p>Wants time back</p></div>
+        <div class="mcell"><div class="cap">What you want</div><p>A seat that runs without the owner</p></div>
+        <div class="mcell"><div class="cap">What we do</div><p>Hire, pay, train and manage; owner reads a Friday report</p><span class="scope managed">Managed only</span></div>
+        <div class="mcell promise"><div class="cap">Our promise</div><p>Your part: kickoff interview, finalist interviews, launch call</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE SEAT ============ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow"><span class="num">03</span> The seat</span>
+    <h2 class="display h-sec">Your Quote Follow-Up and Sales Specialist.</h2>
+    <p class="intro-line">One person who owns every quote, from request to paid order &mdash; working your hours, 8:30 to 5 Eastern.</p>
+    <div class="seat">
+      <div class="seat-card">
+        <div class="sc-head">
+          <h3 class="display">Quote Follow-Up &amp; Sales Specialist</h3>
+          <div class="meta">Full time &middot; 8:30&ndash;5 ET &middot; near-native English</div>
+        </div>
+        <div class="sc-block">
+          <div class="k">Owns</div>
+          <p>Every quote request and revision &middot; every email in the shared inbox &middot; school and business follow-ups after packet drops &middot; stale-quote reactivation and seasonal reorders &middot; post-delivery check-ins</p>
+        </div>
+        <div class="sc-block">
+          <div class="k">Works in</div>
+          <div class="chips"><span class="chip">Flex</span><span class="chip">RingCentral</span><span class="chip">GoToMyPC</span><span class="chip">Email</span></div>
+        </div>
+        <div class="sc-block">
+          <div class="k">Sells what you print</div>
+          <div class="chips"><span class="chip">Branded apparel</span><span class="chip">Promo products</span><span class="chip">Business cards</span><span class="chip">Banners &amp; signs</span><span class="chip">EDDM postcards</span><span class="chip">Calendars</span></div>
+        </div>
+        <div class="sc-block">
+          <div class="k">We hire for</div>
+          <div class="chips"><span class="chip">Sales personality</span><span class="chip">Builds rapport</span><span class="chip">Organized</span><span class="chip">Persistent</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow" style="color:var(--royal)">A sample day (Eastern)</span>
+        <ul class="day">
+          <li><span class="t">8:30&ndash;10:00</span><span class="d"><b>Quote follow-ups.</b> "Did you get the quote?", revisions, payment reminders.</span></li>
+          <li><span class="t">10:00&ndash;10:30</span><span class="d"><b>Inbox.</b> Answer every email. Nothing missed.</span></li>
+          <li><span class="t">10:30&ndash;12:00</span><span class="d"><b>New requests.</b> Qualify quantity, deadline and budget, then hand off for quoting.</span></li>
+          <li><span class="t">12:30&ndash;2:00</span><span class="d"><b>Schools &amp; businesses.</b> Same-day calls after the rep's packet drops.</span></li>
+          <li><span class="t">2:00&ndash;3:30</span><span class="d"><b>Reactivation.</b> "You asked about hats last week. Still need them?"</span></li>
+          <li><span class="t">3:30&ndash;4:30</span><span class="d"><b>Post-delivery calls.</b> "How was everything? Anything else coming up?"</span></li>
+          <li><span class="t">4:30&ndash;5:00</span><span class="d"><b>Inbox sweep</b> and end-of-day report.</span></li>
+        </ul>
+        <p class="foot-note">A starting draft, finalized with you at kickoff &mdash; with the scorecard set together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OWNERS LIKE YOU ============ -->
+<section class="stories" id="stories">
+  <div class="wrap">
+    <span class="eyebrow"><span class="num">04</span> Owners like you</span>
+    <h2 class="display h-sec">They had your problems. Here's what happened.</h2>
+    <p class="intro-line">Each story answers a worry from our call &mdash; and every quote is the owner's own words, on video.</p>
+    <div class="story-grid">
+      <div class="story">
+        <div class="worry">A local shop that needed its phones covered</div>
+        <div class="quote display">25 out of 10.</div>
+        <p class="body">Russell built a 6-person remote call center &mdash; one hire now runs it. When the first hire wasn't a fit, we swapped at no extra cost. He calls it "huge peace of mind."</p>
+        <div class="story-stats">
+          <div><div class="sn">6</div><div class="sl">people in the call center</div></div>
+          <div><div class="sn">2+ yrs</div><div class="sl">working with us</div></div>
+          <div><div class="sn">$0</div><div class="sl">to swap the first hire</div></div>
+        </div>
+        <div class="who">Russell Peach <span>&middot; Peach Painting &amp; Flooring, Tampa, FL</span></div>
+        <a class="link" href="https://youtu.be/Ejszsnuh7FI">Watch Russell's story <span>&rarr;</span></a>
+      </div>
+
+      <div class="story">
+        <div class="worry">Losing your customer-service lead</div>
+        <div class="quote display">From hire to team lead.</div>
+        <p class="body">DripJobs hired a customer-service rep through us. About a year later, that hire leads their customer-success team. Danielle Walls calls her a "right-hand woman."</p>
+        <div class="who">Danielle Walls <span>&middot; DripJobs</span></div>
+        <a class="link" href="https://www.youtube.com/watch?v=E8ryq49D_ns">Watch the DripJobs story <span>&rarr;</span></a>
+      </div>
+
+      <div class="story">
+        <div class="worry">Will customers trust the voice?</div>
+        <div class="quote display">You guys have 100% helped us scale.</div>
+        <p class="body">Jordan tried 3 companies before. We grade candidates' English &mdash; accent included &mdash; before they meet the owner. After 5 hires, he says it saved "hundreds of hours."</p>
+        <div class="who">Jordan Lung <span>&middot; TradeUp Marketing, Tampa, FL</span></div>
+        <a class="link" href="https://www.remotelatinos.com/case-studies/jordan-lung-five-remote-hires">Read Jordan's case study <span>&rarr;</span></a>
+      </div>
+
+      <div class="story">
+        <div class="worry">Remote hires take too long to ramp</div>
+        <div class="quote display">Fully effective in 2 weeks, 3 weeks.</div>
+        <p class="body">Tam was told to expect 6 months of ramp time. It took weeks.</p>
+        <div class="who">Tam <span>&middot; Million Dollar Agent</span></div>
+        <a class="link" href="https://youtu.be/IKdITo03DFk">Watch Tam's story <span>&rarr;</span></a>
+      </div>
+
+      <div class="story">
+        <div class="worry">You've been burned before</div>
+        <div class="quote display">By far the best experience.</div>
+        <p class="body">Ed used remote assistants on and off for 12 years &mdash; 7 or 8 hires. His first candidate with us was swapped fast when it wasn't right.</p>
+        <div class="who">Ed <span>&middot; business owner</span></div>
+        <a class="link" href="https://youtu.be/11DiGka53ks">Watch Ed's story <span>&rarr;</span></a>
+      </div>
+
+      <div class="coach">
+        <span class="k">Who coaches your specialist</span>
+        <p>The weekly Setter Lab is run by an appointment setter we recruited from Realtor.com.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ YOUR TWO OPTIONS ============ -->
+<section id="options">
+  <div class="wrap">
+    <span class="eyebrow"><span class="num">05</span> Your two options</span>
+    <h2 class="display h-sec">Pick how much you want off your plate.</h2>
+    <p class="intro-line">Same hunt, same finalists. The difference is who runs the seat after day one.</p>
+    <div class="plans">
+      <div class="plan feat">
+        <span class="tag">Most hands-off</span>
+        <h3 class="display">Talent Hunt Pro <br>&middot; fully managed</h3>
+        <p class="psum">We hunt, hire, train, pay and manage the specialist.</p>
+        <div class="price"><span class="amt">$3,000</span><span class="per">/mo &middot; minimum, all in</span></div>
+        <p class="pnote">Includes the specialist's pay. <b>90-day start: $9,000</b> for the first 3 months, then month to month.</p>
+        <a class="btn btn-primary" href="#next">Pick this on Wednesday's call</a>
+        <ul class="feats">
+          <li><span class="ck">&check;</span> Hunt: 3&ndash;5 finalists, each with a recorded video and a brief</li>
+          <li><span class="ck">&check;</span> Near-native English screening</li>
+          <li><span class="ck">&check;</span> Headhunting from similar businesses</li>
+          <li><span class="ck">&check;</span> Interview support: sit in, flag red flags, check references</li>
+          <li><span class="ck">&check;</span> Operator Playbook: SOPs, scripts, scorecard, 30/60/90 plan</li>
+          <li><span class="ck">&check;</span> Payroll for the specialist</li>
+          <li><span class="ck">&check;</span> Weekly NEPQ Setter Lab sales coaching</li>
+          <li><span class="ck">&check;</span> Weekly AI training</li>
+          <li><span class="ck">&check;</span> KPI scorecard and a Friday report</li>
+          <li><span class="ck">&check;</span> Account manager: check-ins on days 1, 7, 14, 30, 45 and 90</li>
+          <li><span class="ck">&check;</span> A-Player Insurance: unlimited replacements while managed</li>
+          <li><span class="ck">&check;</span> Operator Circle mastermind with weekly office hours</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <h3 class="display">Talent Hunt <br>&middot; direct hire</h3>
+        <p class="psum">We find and vet the specialist. You hire, pay and manage.</p>
+        <div class="price"><span class="amt">$3,500&ndash;$4,000</span><span class="per">one-time fee</span></div>
+        <p class="pnote">Estimated for this seat &mdash; 20&ndash;30% of first-year salary, set by the talent chosen. <b>$1,000 deposit</b> starts the hunt; balance on launch day. Specialist pay typically $6&ndash;$9/hr (up to $10/hr for top talent), paid directly by you.</p>
+        <a class="btn btn-dark" href="#next">Pick this on Wednesday's call</a>
+        <ul class="feats">
+          <li><span class="ck">&check;</span> Hunt: 3&ndash;5 finalists, each with a recorded video and a brief</li>
+          <li><span class="ck">&check;</span> Near-native English screening</li>
+          <li><span class="ck">&check;</span> Headhunting from similar businesses</li>
+          <li><span class="ck">&check;</span> Interview support: red flags and reference checks</li>
+          <li><span class="ck">&check;</span> Onboarding presentation with a 30/60/90 plan</li>
+          <li><span class="ck">&check;</span> 6-month replacement guarantee</li>
+          <li class="excl"><span class="no">&times;</span> Day-to-day management, training and payroll stay with you</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="addon">
+      <div class="addon-top">
+        <h3 class="display">AI agent crew</h3>
+        <span class="addon-price"><span class="was">$3,000</span><span class="now">$1,500</span> <span class="per">one time</span></span>
+      </div>
+      <p>Either option. Four agents work behind the specialist &mdash; built in Grok and Claude on a second brain of your shop's info. They never call a customer. You pay for your own tool plans.</p>
+      <div class="agents">
+        <div class="agent"><div class="an">Hot Quote Finder</div><div class="ad">Every morning, the hottest open quotes, ranked.</div></div>
+        <div class="agent"><div class="an">Pre-Call Brief</div><div class="ad">Who the buyer is, what they quoted, what to ask.</div></div>
+        <div class="agent"><div class="an">Message Drafter</div><div class="ad">Follow-up emails and texts in your voice, ready to send.</div></div>
+        <div class="agent"><div class="an">Accountability Tracker</div><div class="ad">Logs every touch so no quote slips.</div></div>
+      </div>
+      <p class="pnote">Prices as discussed on the Dec 5 call; final terms are set in the agreement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ YEAR ONE, SIDE BY SIDE ============ -->
+<section style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow"><span class="num">06</span> Year one, side by side</span>
+    <h2 class="display h-sec">What this seat costs in year one.</h2>
+    <div class="tablewrap">
+      <table class="cost">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Local hire, experienced</th>
+            <th>Local hire, entry level</th>
+            <th class="feat">Talent Hunt Pro, managed</th>
+            <th>Talent Hunt, direct hire</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Year-one cost</th>
+            <td>$65,000&ndash;$68,000 salary</td>
+            <td>$32,000&ndash;$35,000 salary</td>
+            <td class="feat">$36,000 all in</td>
+            <td>$15,980&ndash;$24,800 (fee + pay)</td>
+          </tr>
+          <tr>
+            <th>Who manages</th>
+            <td>You</td>
+            <td>You</td>
+            <td class="feat">We do</td>
+            <td>You</td>
+          </tr>
+          <tr>
+            <th>Training</th>
+            <td>You</td>
+            <td>You</td>
+            <td class="feat">Weekly sales and AI training</td>
+            <td>30/60/90 onboarding plan</td>
+          </tr>
+          <tr>
+            <th>If it doesn't work</th>
+            <td>Start over</td>
+            <td>Start over</td>
+            <td class="feat">Unlimited replacements</td>
+            <td>Free replacement in the first 6 months</td>
+          </tr>
+          <tr>
+            <th>In-person packet drops</th>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td class="feat">No, remote seat</td>
+            <td>No, remote seat</td>
+          </tr>
+          <tr>
+            <th>Time to start</th>
+            <td>Your own search</td>
+            <td>Your own search</td>
+            <td class="feat">Hire at work in 7&ndash;10 days</td>
+            <td>Hire at work in 7&ndash;10 days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tfoot-note">Local salaries are estimates from the call, salary only. Direct hire assumes full time (40 hours &times; 52 weeks) at $6&ndash;$10/hr plus the estimated fee. Pro assumes 12 months at the $3,000 minimum.</p>
+  </div>
+</section>
+
+<!-- ============ HOW WE START ============ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow"><span class="num">07</span> How we start</span>
+    <h2 class="display h-sec">Four steps from this page to a specialist on your phones.</h2>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><h3>Wednesday's call</h3><p>Dec 9 at 4:30 PM ET. Bring your team member. Every question answered; you pick an option.</p></div>
+      <div class="step"><div class="sn">2</div><h3>Kickoff interview</h3><p>We learn the shop, buyers and quotes, then write the playbook.</p></div>
+      <div class="step"><div class="sn">3</div><h3>The hunt</h3><p>3&ndash;5 finalists, each with a video; you interview with the team in the room.</p></div>
+      <div class="step"><div class="sn">4</div><h3>Launch</h3><p>Onboarding, a 30/60/90 plan, and the specialist working in 7&ndash;10 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY REMOTE LATINOS + FAQ ============ -->
+<section class="why">
+  <div class="wrap">
+    <span class="eyebrow"><span class="num">08</span> Why Remote Latinos</span>
+    <h2 class="display h-sec">We've done this before.</h2>
+    <div class="why-grid">
+      <div class="why-body">
+        <p>Our first client was <b>HighLevel</b> &mdash; we placed its 37th employee. Since then, we've served <b>2,000+ companies.</b></p>
+        <p>We also headhunt: going after people already doing the job at similar businesses, the way we did for a roofing client.</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Will my customers trust the voice on the phone? <span class="ic"></span></summary>
+          <div class="ans">We screen for near-native English with a written test, a recorded video and a live interview. You hear every finalist on video before meeting them. If a voice isn't right, you pass and we keep hunting.</div>
+        </details>
+        <details>
+          <summary>Can they work in Flex, RingCentral and GoToMyPC? <span class="ic"></span></summary>
+          <div class="ans">Yes &mdash; the specialist is trained on those tools during onboarding.</div>
+        </details>
+        <details>
+          <summary>Will AI ever call my customers? <span class="ic"></span></summary>
+          <div class="ans">No. A person makes every call; AI only builds lists, briefs and drafts.</div>
+        </details>
+        <details>
+          <summary>Can they do packet drops? <span class="ic"></span></summary>
+          <div class="ans">No. The seat is remote. Your field rep drops packets; the specialist follows up the same day.</div>
+        </details>
+        <details>
+          <summary>What's due up front? <span class="ic"></span></summary>
+          <div class="ans">Managed: $3,000 a month with a 90-day start; the first invoice is confirmed on Wednesday's call. Direct hire: $1,000 deposit starts the hunt; balance due on launch day.</div>
+        </details>
+        <details>
+          <summary>What if it doesn't work out? <span class="ic"></span></summary>
+          <div class="ans">Managed: we coach first, then replace at no cost as often as needed. Direct hire: free replacement in the first 6 months.</div>
+        </details>
+        <details>
+          <summary>Can my team member join Wednesday's call? <span class="ic"></span></summary>
+          <div class="ans">Yes &mdash; bring them, since they'll work closest to the specialist.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final on-dark" id="next">
+  <div class="wrap narrow">
+    <h2 class="display">Let's turn your quotes into jobs.</h2>
+    <p>See you Wednesday, December 9, at 4:30 PM Eastern. We lock the option, the start date and the hunt. Bring your team member and your questions.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://a-players.remotelatinos.com/schedule-call-rl-8188-pro">Confirm Wednesday's call <span class="btn-arrow">&rarr;</span></a>
+    </div>
+    <p class="sched">Need a different time? <a href="https://a-players.remotelatinos.com/schedule-call-rl-8188-pro">Pick one here.</a></p>
+    <p class="email">Questions before then: <a href="mailto:esteban@remotelatinos.com">esteban@remotelatinos.com</a></p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-cobrand">
+        <span class="mono-r">R</span> Remote Latinos <span class="cross" style="color:var(--ink-2-on-dark)">&times;</span> Minuteman Press
+      </div>
+      <div class="foot-meta">
+        Prepared for Jeffrey Patrick, Minuteman Press Norfolk<br>
+        259 West York St, Norfolk, VA &middot; December 5, 2026<br>
+        <a href="mailto:esteban@remotelatinos.com">esteban@remotelatinos.com</a>
+      </div>
+    </div>
+    <p class="disclaimer">Minuteman Press is a trademark of its owner. Remote Latinos is not affiliated with Minuteman Press International. Figures and terms reflect the Dec 5 call and are confirmed in the agreement.</p>
+  </div>
+</footer>
+
+</body>
+</html>

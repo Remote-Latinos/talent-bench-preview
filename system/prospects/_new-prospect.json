@@ -1,0 +1,171 @@
+{
+  "_README": "Copy this file to <client-slug>.json (no leading underscore) and fill it in from the setter's call notes. Files starting with _ are ignored by build.js. Text fields may contain inline HTML: <em> for emphasis in the hero headline, <b> for bold, &mdash; (—), &ndash; (–), &middot; (·), &times; (×). Keep the structure/keys exactly as-is — only values change.",
+
+  "slug": "client-slug-here",
+  "client": {
+    "name": "Full Legal Company Name",
+    "short": "Brand Name",
+    "suffix": "(optional location word shown after the brand, e.g. Norfolk; omit if none)",
+    "address": "Street, City, ST"
+  },
+  "contact": { "name": "Owner First Last" },
+  "call": {
+    "dayLabel": "Wed, Dec 9",
+    "time": "4:30 PM ET",
+    "longLabel": "Wednesday, Dec 9 &middot; 4:30 PM ET"
+  },
+  "preparedDate": "Month D, YYYY",
+  "scheduleUrl": "https://a-players.remotelatinos.com/schedule-call-...",
+  "email": "esteban@remotelatinos.com",
+  "disclaimer": "<Client brand> is a trademark of its owner. Remote Latinos is not affiliated with <Client brand>. Figures and terms reflect the call and are confirmed in the agreement.",
+
+  "hero": {
+    "headlineHtml": "One personalized line; put the key word in <em>italics.</em>",
+    "subHtml": "2-3 sentences tying their numbers to the outcome.",
+    "cta1": { "label": "See your two options", "href": "#options" },
+    "cta2": { "label": "Meet owners like you", "href": "#stories" },
+    "checklist": ["Proof point one", "Proof point two", "Proof point three"],
+    "priceLineHtml": "Managed from <b>$3,000/mo</b>, or a one-time direct-hire fee..."
+  },
+
+  "roi": {
+    "badge": "Your numbers, from our call",
+    "title": "What the <leak> looks like",
+    "rows": [
+      { "lbl": "Label from their numbers", "val": "Value" }
+    ],
+    "highlight": { "lbl": "The one number that lands", "val": "~$X/mo" },
+    "foot": "Example math from the numbers shared on the call. Not guaranteed sales."
+  },
+
+  "stats": [
+    { "n": "2,000+", "l": "companies served" },
+    { "n": "1,300+", "l": "applicants vetted every month" },
+    { "n": "7&ndash;10 days", "l": "to a hire at work" },
+    { "n": "Under 4 days", "l": "to your shortlist" }
+  ],
+
+  "diagnosis": {
+    "title": "One-line diagnosis of their situation.",
+    "intro": "1-2 sentences of context and credit.",
+    "pains": [
+      { "h": "Pain headline.", "p": "One line of detail." }
+    ],
+    "goal": "Their stated goal, in their words."
+  },
+
+  "matrix": {
+    "intro": "Each row shows whether it applies to both options, or the managed option only.",
+    "rows": [
+      { "today": "", "want": "", "do": "", "scope": "both", "promise": "" }
+    ]
+  },
+
+  "seat": {
+    "title": "Your <Role Name>.",
+    "intro": "One line on what the seat owns and the hours.",
+    "roleTitle": "<Role Name>",
+    "meta": "Full time &middot; hours &middot; near-native English",
+    "owns": "Responsibility &middot; responsibility &middot; responsibility",
+    "worksIn": ["Tool", "Tool"],
+    "sellsLabel": "Sells what you print",
+    "sells": ["Thing", "Thing"],
+    "hireFor": ["Trait", "Trait"],
+    "day": [
+      { "t": "8:30&ndash;10:00", "d": "<b>Block.</b> Detail." }
+    ],
+    "dayNote": "A starting draft, finalized with you at kickoff."
+  },
+
+  "stories": {
+    "intro": "Each story answers a worry from our call.",
+    "items": [
+      {
+        "worry": "THE WORRY THIS STORY ANSWERS",
+        "quote": "Short punchy quote.",
+        "body": "2-3 sentences of context.",
+        "stats": [ { "sn": "6", "sl": "label" } ],
+        "who": "Name",
+        "whoSub": "Company, City, ST",
+        "link": { "label": "Watch the story", "href": "https://..." }
+      }
+    ],
+    "coach": "Who runs the weekly coaching."
+  },
+
+  "options": {
+    "intro": "Same hunt, same finalists. The difference is who runs the seat after day one.",
+    "plans": [
+      {
+        "feat": true,
+        "tag": "Most hands-off",
+        "title": "Talent Hunt Pro <br>&middot; fully managed",
+        "sum": "We hunt, hire, train, pay and manage the specialist.",
+        "amt": "$3,000",
+        "per": "/mo &middot; minimum, all in",
+        "note": "Includes the specialist's pay. <b>90-day start: $9,000</b>...",
+        "btn": "Pick this on the call",
+        "btnStyle": "primary",
+        "feats": [ { "type": "ck", "text": "Feature" } ]
+      },
+      {
+        "feat": false,
+        "tag": "",
+        "title": "Talent Hunt <br>&middot; direct hire",
+        "sum": "We find and vet the specialist. You hire, pay and manage.",
+        "amt": "$3,500&ndash;$4,000",
+        "per": "one-time fee",
+        "note": "Estimated for this seat. <b>$1,000 deposit</b> starts the hunt...",
+        "btn": "Pick this on the call",
+        "btnStyle": "dark",
+        "feats": [
+          { "type": "ck", "text": "Feature included" },
+          { "type": "no", "text": "Feature NOT included (shown with ×)" }
+        ]
+      }
+    ],
+    "addon": {
+      "title": "AI agent crew",
+      "was": "$3,000",
+      "now": "$1,500",
+      "per": "one time",
+      "sum": "Four agents work behind the specialist. They never call a customer.",
+      "agents": [ { "an": "Agent name", "ad": "What it does." } ],
+      "note": "Prices as discussed on the call; final terms are set in the agreement."
+    }
+  },
+
+  "cost": {
+    "title": "What this seat costs in year one.",
+    "cols": ["", "Local hire, experienced", "Local hire, entry level", "Talent Hunt Pro, managed", "Talent Hunt, direct hire"],
+    "featCol": 3,
+    "rows": [
+      ["Year-one cost", "", "", "", ""],
+      ["Who manages", "You", "You", "We do", "You"]
+    ],
+    "foot": "Local salaries are estimates from the call, salary only."
+  },
+
+  "steps": [
+    { "h": "The call", "p": "Date and time. Bring your team member." },
+    { "h": "Kickoff interview", "p": "We learn the business, then write the playbook." },
+    { "h": "The hunt", "p": "3&ndash;5 finalists, each with a video." },
+    { "h": "Launch", "p": "Onboarding, a 30/60/90 plan, working in 7&ndash;10 days." }
+  ],
+
+  "why": {
+    "bodyHtml": [
+      "Our first client was <b>HighLevel</b>. Since then, <b>2,000+ companies.</b>",
+      "We also headhunt from similar businesses."
+    ],
+    "faq": [
+      { "q": "Question?", "a": "Answer." }
+    ]
+  },
+
+  "finalCta": {
+    "title": "Closing line.",
+    "body": "See you on the call. We lock the option, the start date and the hunt.",
+    "btn": "Confirm the call"
+  }
+}

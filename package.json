@@ -1,0 +1,12 @@
+{
+  "name": "talent-bench-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Co-branded pre-call offer pages for Remote Latinos — one static page per prospect, generated from call notes.",
+  "scripts": {
+    "build": "node system/build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
