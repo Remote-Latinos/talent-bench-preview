@@ -3,7 +3,7 @@
 Pre-call sales asset for Remote Latinos. For each prospect we generate a
 personalized, co-branded offer page that follows Esteban's locked template, and
 send it before the call with a link on our own hosting
-(`https://<offers-domain>/<client-slug>`).
+(`https://offers.remotelatinos.com/<client-slug>`).
 
 ## How it works
 
@@ -42,9 +42,11 @@ Connect this repo once in the Cloudflare dashboard:
 - **Build output directory:** `dist`
 - **Node version:** 20 (pinned in `.nvmrc`)
 
-Then attach the custom domain (a Remote Latinos subdomain, e.g.
-`offers.remotelatinos.com`) to the Pages project. Each prospect is then live at
-`https://offers.remotelatinos.com/<slug>`.
+Then attach the custom domain `offers.remotelatinos.com` to the Pages project
+(Pages → the project → Custom domains → Set up a domain). If remotelatinos.com's
+DNS is in this Cloudflare account, the CNAME is created automatically; otherwise
+add a CNAME `offers` → `<project>.pages.dev` at the DNS host. Each prospect is
+then live at `https://offers.remotelatinos.com/<slug>`.
 
 ## Before anything reaches a client
 
