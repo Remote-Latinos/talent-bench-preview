@@ -1,0 +1,9 @@
+>>> line 1 (seed 7): This is the co-branded preview we build for a prospect before their call.
+-rw-r--r-- 1 Jose Daniel 197121 204622 Dec 10 17:36 voice/line1.wav
+>>> line 2 (seed 7): Their logo sits right next to ours, put together automatically from the booking.
+-rw-r--r-- 1 Jose Daniel 197121 218252 Dec 10 17:36 voice/line2.wav
+>>> line 3 (seed 7): Below it, three example profiles for the exact role they booked: an Executive Assistant.
+-rw-r--r-- 1 Jose Daniel 197121 231788 Dec 10 17:37 voice/line3.wav
+>>> line 4 (seed 7): Each card is a real candidate video, with their country and English level.
+-rw-r--r-- 1 Jose Daniel 197121 206976 Dec 10 17:38 voice/line4.wav
+>>> line 5 (seed 7): Then a short list of what that person could take off the client's plate.

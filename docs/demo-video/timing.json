@@ -1,0 +1,41 @@
+{
+ "lines": [
+  {
+   "line": 1,
+   "start": 0.6,
+   "end": 4.862,
+   "text": "This is the co-branded preview we build for a prospect before their call."
+  },
+  {
+   "line": 2,
+   "start": 5.312,
+   "end": 9.858,
+   "text": "Their logo sits right next to ours, put together automatically from the booking."
+  },
+  {
+   "line": 3,
+   "start": 10.308,
+   "end": 15.136,
+   "text": "Below it, three example profiles for the exact role they booked: an Executive Assistant."
+  },
+  {
+   "line": 4,
+   "start": 15.586,
+   "end": 19.897,
+   "text": "Each card is a real candidate video, with their country and English level."
+  },
+  {
+   "line": 5,
+   "start": 20.347,
+   "end": 24.414,
+   "text": "Then a short list of what that person could take off the client's plate."
+  },
+  {
+   "line": 6,
+   "start": 24.864,
+   "end": 29.845,
+   "text": "It closes by asking which profile fits best, so the closer walks in already knowing."
+  }
+ ],
+ "voice_end": 30.295
+}
