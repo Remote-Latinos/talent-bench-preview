@@ -4,7 +4,8 @@
   "private": true,
   "description": "Co-branded pre-call offer pages for Remote Latinos — one static page per prospect, generated from call notes.",
   "scripts": {
-    "build": "node system/build.js"
+    "build": "node system/build.js",
+    "preview": "node system/build.js --preview"
   },
   "engines": {
     "node": ">=18"

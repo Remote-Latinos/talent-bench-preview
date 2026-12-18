@@ -9,11 +9,43 @@
    Usage:
      node system/build.js              # build every prospect
      node system/build.js minuteman-press-norfolk   # build one
+     node system/build.js --preview    # also build unapproved drafts (local only)
+
+   Review gate: a lean page ("layout": "lean") is built only once
+   "review.approvedBy" is filled in (Daniel's explicit OK). Without it the
+   page is skipped, and any old output for it is deleted, so Cloudflare never
+   publishes an unapproved page. --preview builds drafts anyway, with a
+   DRAFT banner and noindex, for review on your own machine. Never use
+   --preview in the Cloudflare build command. (On Cloudflare, preview mode
+   switches on by itself only for branches named prospect/*.)
    ===================================================================== */
 
 const fs = require("fs");
 const path = require("path");
-const { render } = require("./template.js");
+const { render, validate } = require("./template.js");
+
+// Any string still holding a "[[...]]" placeholder blocks the build, so an
+// unfinished page (e.g. bench cards not yet picked) can never be published.
+// Cloudflare Pages sets CF_PAGES_BRANCH. Branches named prospect/* are the
+// draft PRs Make opens from a GHL booking: their preview deployments show
+// drafts (with the DRAFT banner) so Daniel can review before approving.
+// Every other branch, main included, builds approved pages only.
+const CF_BRANCH = process.env.CF_PAGES === "1" ? (process.env.CF_PAGES_BRANCH || "") : "";
+const PREVIEW = process.argv.includes("--preview") || CF_BRANCH.startsWith("prospect/");
+
+function isApproved(d) {
+  if (d.layout !== "lean") return true; // full call-notes pages: reviewed by hand, as before
+  const by = d.review && d.review.approvedBy;
+  return typeof by === "string" && by.trim() !== "" && !/\[\[.*?\]\]/.test(by);
+}
+
+function findPlaceholders(node, at = "", out = []) {
+  if (typeof node === "string") { if (/\[\[.*?\]\]/.test(node)) out.push(at || "(root)"); }
+  else if (Array.isArray(node)) node.forEach((v, i) => findPlaceholders(v, `${at}[${i}]`, out));
+  else if (node && typeof node === "object")
+    for (const [k, v] of Object.entries(node)) if (!k.startsWith("_")) findPlaceholders(v, at ? `${at}.${k}` : k, out);
+  return out;
+}
 
 const ROOT = __dirname;
 const PROSPECTS = path.join(ROOT, "prospects");
@@ -26,22 +58,39 @@ function build(file) {
     data = JSON.parse(raw);
   } catch (e) {
     console.error(`  ✗ ${file}: invalid JSON — ${e.message}`);
-    return false;
+    return "failed";
   }
-  if (!data.slug) {
-    console.error(`  ✗ ${file}: missing "slug"`);
-    return false;
+  const { errors, warnings } = validate(data);
+  const holes = findPlaceholders(data);
+  if (holes.length) errors.push(`unfilled [[placeholders]] at: ${holes.join(", ")}`);
+  if (data.slug && file !== data.slug + ".json") warnings.push(`filename does not match slug "${data.slug}"`);
+  warnings.forEach(w => console.warn(`  ! ${file}: ${w}`));
+  if (errors.length) {
+    errors.forEach(e => console.error(`  ✗ ${file}: ${e}`));
+    return "failed";
   }
-  const html = render(data);
   const outDir = path.join(DIST, data.slug);
+  const approved = isApproved(data);
+  if (!approved && !PREVIEW) {
+    fs.rmSync(outDir, { recursive: true, force: true }); // never leave a stale copy behind
+    console.log(`  – ${data.slug.padEnd(28)} draft: waiting for review.approvedBy, not built (see it with --preview)`);
+    return "skipped";
+  }
+  let html;
+  try {
+    html = render(data, { draft: !approved });
+  } catch (e) {
+    console.error(`  ✗ ${file}: render failed — ${e.message}`);
+    return "failed";
+  }
   fs.mkdirSync(outDir, { recursive: true });
   const outFile = path.join(outDir, "index.html");
   fs.writeFileSync(outFile, html, "utf8");
-  console.log(`  ✓ ${data.slug.padEnd(28)} → dist/${data.slug}/index.html  (${(html.length / 1024).toFixed(0)} KB)`);
-  return true;
+  console.log(`  ✓ ${data.slug.padEnd(28)} → dist/${data.slug}/index.html  (${(html.length / 1024).toFixed(0)} KB)${approved ? "" : "  [DRAFT preview, not approved]"}`);
+  return "built";
 }
 
-const only = process.argv[2];
+const only = process.argv.slice(2).find(a => !a.startsWith("--"));
 let files = fs.readdirSync(PROSPECTS).filter(f => f.endsWith(".json") && !f.startsWith("_"));
 if (only) {
   const want = only.endsWith(".json") ? only : only + ".json";
@@ -53,8 +102,8 @@ if (only) {
   }
 }
 
-console.log(`Building ${files.length} page(s):`);
-let ok = 0;
-for (const f of files) if (build(f)) ok++;
-console.log(`Done — ${ok}/${files.length} built into dist/.`);
-process.exit(ok === files.length ? 0 : 1);
+console.log(`Building ${files.length} page(s)${PREVIEW ? " — PREVIEW: drafts included, do not deploy" : ""}:`);
+const tally = { built: 0, skipped: 0, failed: 0 };
+for (const f of files) tally[build(f)]++;
+console.log(`Done — ${tally.built} built, ${tally.skipped} waiting for approval, ${tally.failed} failed.`);
+process.exit(tally.failed ? 1 : 0);

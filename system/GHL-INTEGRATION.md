@@ -1,0 +1,151 @@
+# GHL → draft offer page (Make scenario spec)
+
+Status: **designed, not built.** The scenario goes in the **Remote Latinos Make
+account**, which is not connected yet. The repo side is ready: the lean
+template, the review gate, and draft previews on `prospect/*` branches.
+
+## Flow
+
+```
+GHL: customer books the sales call
+  └─ GHL workflow "Appointment booked" → Webhook action
+       └─ Make (RL account)
+            1. Custom webhook            receives the booking
+            2. Set variables             slug, branch, call start, fallbacks
+            3. Create JSON               the lean prospect file
+            4. GitHub: get main sha
+            5. GitHub: create branch     prospect/<slug>-<YYYYMMDDHHmm>
+            6. GitHub: create file       system/prospects/<slug>.json
+            7. GitHub: open pull request → base main
+            8. GitHub: request review    Daniel (= the notification)
+            error handler on 4–8 → email Daniel what failed
+  └─ Cloudflare Pages builds the PR branch → preview URL with DRAFT banner
+  └─ Daniel, in the PR: fills bench cards (+ anything left in [[...]]),
+     sets review.approvedBy / approvedAt, merges
+  └─ main builds → live at offers.remotelatinos.com/<slug>
+```
+
+Unfinished pages cannot go live. Any field Make cannot fill is written as a
+`[[placeholder]]`, and `build.js` refuses to build a page that still has one.
+A page without `review.approvedBy` is never built on `main`.
+
+## 1. GHL workflow (needs a GHL admin)
+
+- **Trigger:** *Customer Booked Appointment*, filtered to the sales-call calendar(s).
+- **Action:** *Webhook*: POST to the Make custom-webhook URL (step 1).
+- GHL's standard webhook payload carries the contact's standard fields
+  (name, company name, website) and the appointment (start time, time zone,
+  ids), plus the contact's custom fields.
+- **To confirm from the first test booking:** the exact payload keys, and
+  where the **role they are hiring for** lives (a contact custom field or a
+  booking-form question). Until then the role maps to `[[Role from booking]]`.
+
+## 2. Make modules
+
+Names below are the Make modules to use. `{{1.x}}` means a field of the webhook
+payload, to be pointed at the real keys once a sample is in.
+
+**1 · Webhooks › Custom webhook.** Create it, then send one real test booking
+so Make learns the payload structure.
+
+**2 · Tools › Set multiple variables**
+
+| Variable | Value |
+|---|---|
+| `company` | `{{trim(1.company_name)}}` |
+| `slug` | `{{lower(replace(replace(company; "/[^a-zA-Z0-9]+/g"; "-"); "/^-+\|-+$/g"; ""))}}` (if empty, fall back to the contact name) |
+| `branch` | `prospect/{{slug}}-{{formatDate(now; "YYYYMMDDHHmm")}}` |
+| `callStart` | appointment start as ISO 8601 **with offset**, e.g. `{{formatDate(parseDate(1.calendar.startTime; <format from sample>; 1.calendar.selectedTimezone); "YYYY-MM-DDTHH:mm:ssZ")}}` |
+
+**3 · JSON › Create JSON** (data structure = the lean schema). Missing values
+become placeholders so the build blocks until someone fills them:
+
+```json
+{
+  "_source": { "ghlContactId": "{{1.contact_id}}", "ghlAppointmentId": "{{1.calendar.appointmentId}}" },
+  "layout": "lean",
+  "review": { "approvedBy": "", "approvedAt": "" },
+  "slug": "{{slug}}",
+  "client": {
+    "name": "{{ifempty(company; \"[[Company name]]\")}}",
+    "website": "{{ifempty(1.website; \"\")}}"
+  },
+  "contact": { "name": "{{1.full_name}}" },
+  "seat": { "roleTitle": "{{ifempty(<role field>; \"[[Role from booking]]\")}}" },
+  "call": { "start": "{{callStart}}", "timeZone": "{{1.calendar.selectedTimezone}}" },
+  "preparedDate": "{{formatDate(now; \"MMMM D, YYYY\")}}",
+  "scheduleUrl": "<RL reschedule URL>",
+  "email": "esteban@remotelatinos.com",
+  "bench": { "vip": [ 3 × the placeholder card from _new-prospect-lean.json ] }
+}
+```
+
+Do **not** send the contact's email or phone. They would be stored in the
+repo and are not shown on the page; `_source.ghlContactId` is enough to look
+the contact up.
+
+**4–8 · GitHub › Make an API Call** (repo `Remote-Latinos/talent-bench-preview`)
+
+| # | Method + URL | Body |
+|---|---|---|
+| 4 | `GET /repos/Remote-Latinos/talent-bench-preview/git/ref/heads/main` | (none). Use `body.object.sha` |
+| 5 | `POST /repos/…/git/refs` | `{"ref": "refs/heads/{{branch}}", "sha": "{{4.body.object.sha}}"}` |
+| 6 | `PUT /repos/…/contents/system/prospects/{{slug}}.json` | `{"message": "Draft offer page: {{company}}", "content": "{{base64(3.json)}}", "branch": "{{branch}}"}` |
+| 7 | `POST /repos/…/pulls` | `{"title": "Offer page draft: {{company}} — {{role}}", "head": "{{branch}}", "base": "main", "body": <checklist below>}` |
+| 8 | `POST /repos/…/pulls/{{7.body.number}}/requested_reviewers` | `{"reviewers": ["<Daniel's GitHub username>"]}` |
+
+The PR body checklist:
+
+```
+New booking → draft offer page. Nothing is published until this is approved and merged.
+
+- [ ] Add 3–5 bench example cards (bench.vip)
+- [ ] Fill anything still in [[...]]
+- [ ] Check the Cloudflare preview below (pink DRAFT banner)
+- [ ] Set review.approvedBy + review.approvedAt (YYYY-MM-DD), then merge
+```
+
+**Error handler** on steps 4–8: send Daniel an email with the company and
+the error. The most likely error is step 6 returning 422 because
+`system/prospects/<slug>.json` already exists on `main` (a returning
+company). In that case, update the existing page by hand.
+
+## 3. Gotchas
+
+- **Notification:** GitHub does not notify you about your own actions. If
+  the Make GitHub connection is authorized **as Daniel**, the PR and review
+  request will **not** email him. Use a separate GitHub account (a bot user
+  with write access to the repo) for the connection, or add a Make email step
+  after step 7.
+- **Org access:** the Remote-Latinos GitHub org may need to approve Make's
+  OAuth app before the connection can write to the repo.
+- **Preview URLs are public:** Cloudflare preview deployments (`*.pages.dev`)
+  can be opened by anyone with the link. Drafts carry `noindex` and the DRAFT
+  banner, and contain only booking basics, but do not share preview links with
+  prospects.
+- **Cloudflare:** branch (preview) deployments must be enabled for
+  `prospect/*` (they are on by default for all branches). The production
+  branch must be `main`. Preview mode switches on only for `prospect/*`
+  branches, so drafts can never build on production.
+- **Call time:** `call.start` must carry a UTC offset. A bare
+  `2026-12-22T16:30:00` would be read as UTC on Cloudflare and show the wrong time.
+
+## 4. Test plan (once built)
+
+1. Book a test appointment in GHL. Check that Make receives it, then point every
+   `{{1.x}}` at the real keys (above all the role field).
+2. Run once. Check: branch created, file content, PR opened, review requested,
+   notification received.
+3. Open the Cloudflare preview for the PR. The page must show the pink DRAFT banner.
+4. Without approving, merge to a scratch branch, or just confirm the `main` build
+   log says `waiting for approval`.
+5. Fill the cards, approve, merge. The page goes live at `/<slug>`.
+6. Book the same company again. Step 6 should fail cleanly and send the error email.
+
+## Open items
+
+- Connect the **RL Make account** to Claude. Then build steps 1–8 there.
+- GHL admin adds the workflow, and the role field's name is confirmed.
+- A bot GitHub account (or a Make email step) for the notification, plus org approval.
+- RL's general reschedule URL for `scheduleUrl`.
+- Real git clone with push access. This working copy is a ZIP.

@@ -31,6 +31,59 @@ dist/                             generated output (git-ignored)
 
 Files whose name starts with `_` are ignored by the generator.
 
+## Lean pages (from a booking)
+
+`_new-prospect-lean.json` is the skeleton for the lean page. It is built from the
+booking basics only: company name, website and role, plus optional contact and
+call time. Daniel adds the hand-picked bench examples. Set `"layout": "lean"` to
+use it. The page shows the co-brand header, a hero built from the company and
+role, RL stats, **Examples of fit** (the bench cards), How we start, Why Remote
+Latinos and the final CTA. It has no ROI, pains, problem→promise, sample day,
+pricing, cost table or FAQ.
+
+- Booking fields (`client.*`, `contact.*`, `seat.roleTitle`) are **plain text**.
+  The template escapes them, so do not put HTML in them.
+- The generic copy (hero, steps, why, final CTA, disclaimer) lives in
+  `applyLean()` in `template.js`. To override it for one prospect, add that key
+  to the prospect's JSON. That copy is a **draft**: lock Esteban's wording first.
+- `build.js` refuses to build any page that still contains a `[[placeholder]]`,
+  has an invalid slug, or (lean) has no bench cards. A page never ships half-filled.
+
+How a GHL booking becomes a draft page (Make → GitHub pull request → Cloudflare
+preview) is specified in [`GHL-INTEGRATION.md`](GHL-INTEGRATION.md).
+
+**Review gate.** A lean page is built only when `review.approvedBy` is filled
+in. Daniel fills it in as the last step, together with `review.approvedAt`
+(YYYY-MM-DD). Until then `npm run build`, which is what Cloudflare runs, skips
+the page and deletes any old output for it, so nothing unapproved goes live. To
+review a draft locally, run `npm run preview`. It builds drafts with a pink
+"DRAFT — NOT APPROVED" banner and `noindex`. Never deploy preview output.
+
+> **The manual approval is temporary, for the MVP.** It exists because the
+> bench cards are still picked by hand, and because of the project rule that
+> nothing goes client-facing without Daniel's explicit OK (`CLAUDE.md`). The
+> goal is that it is no longer needed once the system is fully ready.
+>
+> Not built yet: there is **no notification** when a new draft is created. The
+> GHL → Make → JSON flow does not exist yet. When it is built, Make should
+> notify Daniel (email or Slack) right after it creates the draft JSON, with the
+> company, the role and what is still missing.
+>
+> **When to remove or automate the gate (all must hold):**
+> 1. Bench examples are selected automatically by role (phase 2), from the
+>    maintained VIP pre-approved list, with guaranteed fallback examples.
+> 2. The generic lean copy is locked with Esteban's wording.
+> 3. A run of auto-generated pages has been reviewed with no corrections needed.
+> 4. Daniel (and Esteban) explicitly decide to change the `CLAUDE.md` rule.
+>
+> How, once decided: either Make sets `review.approvedBy` to `"auto"` when the
+> page meets those conditions (recognised role, 3–5 VIP cards), or the
+> `isApproved()` check in `build.js` is removed. Until then, do not let Make
+> fill in `review.approvedBy`.
+
+In the full layout, every section is optional too. A section with no data is left
+out, and the numbered eyebrows renumber themselves.
+
 ## What's locked vs. what you fill in
 
 **Locked (lives in `template.js`, same for every prospect):** the 13-section
