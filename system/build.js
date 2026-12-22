@@ -22,7 +22,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { render, validate } = require("./template.js");
+const { render, validate, fillBenchFromMatchEngine } = require("./template.js");
 
 // Any string still holding a "[[...]]" placeholder blocks the build, so an
 // unfinished page (e.g. bench cards not yet picked) can never be published.
@@ -60,6 +60,8 @@ function build(file) {
     console.error(`  ✗ ${file}: invalid JSON — ${e.message}`);
     return "failed";
   }
+  const me = fillBenchFromMatchEngine(data);
+  if (me.used) console.log(`  · ${file}: ${me.used} bench card(s) filled from the Match Engine`);
   const { errors, warnings } = validate(data);
   const holes = findPlaceholders(data);
   if (holes.length) errors.push(`unfilled [[placeholders]] at: ${holes.join(", ")}`);

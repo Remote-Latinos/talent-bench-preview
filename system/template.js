@@ -475,6 +475,60 @@ function applyLean(src) {
   return d;
 }
 
+/* -------- Match Engine candidates → bench cards --------
+   Make stores the Match Engine response untouched in "matchEngine". build.js
+   calls this before validation. It fills bench.vip (and bench.more) only where
+   no hand-picked cards exist: a vip list that is missing, empty, or still all
+   [[placeholders]]. Hand-picked cards always win.
+   Candidate data comes from outside the repo, so everything is plain text,
+   escaped here; links must be http(s); names are cut to "First L." for privacy.
+   Expected shape (to confirm with the AI Studio change):
+     matchEngine.candidates[] = { name, role, country, city?, englishLevel,
+       yearsExperience, summary, skills[], videoUrl? }                      */
+const VIP_MAX = 5, MORE_MAX = 6;
+const isHole = v => typeof v === "string" && /\[\[.*?\]\]/.test(v);
+const onlyHoles = cards => !has(cards) || cards.every(c => !c || isHole(c.name));
+
+function shortName(full) {
+  const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "";
+  return parts.length === 1 ? parts[0] : `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.`;
+}
+
+function candidateToCard(c) {
+  const txt = v => (v == null || v === "" ? "" : esc(String(v).trim()));
+  const yrs = c.yearsExperience != null && c.yearsExperience !== "" ? Number(c.yearsExperience) : NaN;
+  const video = normalizeUrl(c.videoUrl);
+  const card = {
+    name: esc(shortName(c.name)),
+    role: txt(c.role),
+    location: [c.city, c.country].filter(Boolean).map(txt).join(", "),
+    years: Number.isFinite(yrs) && yrs > 0 ? `${yrs} yr${yrs === 1 ? "" : "s"} experience` : "",
+    english: txt(c.englishLevel),
+    summary: txt(c.summary),
+    skills: (Array.isArray(c.skills) ? c.skills : []).filter(Boolean).slice(0, 6).map(txt),
+    badge: "From our bench",
+  };
+  if (video && c.videoUrl) card.link = { label: "Watch the intro video", href: esc(video.href) };
+  return card;
+}
+
+function fillBenchFromMatchEngine(d) {
+  const cands = d.matchEngine && Array.isArray(d.matchEngine.candidates)
+    ? d.matchEngine.candidates.filter(c => c && shortName(c.name)) : [];
+  if (!cands.length) return { used: 0 };
+  d.bench = d.bench || {};
+  let used = 0;
+  if (onlyHoles(d.bench.vip)) {
+    d.bench.vip = cands.slice(0, VIP_MAX).map(candidateToCard);
+    used = d.bench.vip.length;
+    const rest = cands.slice(VIP_MAX, VIP_MAX + MORE_MAX);
+    if (onlyHoles(d.bench.more))
+      d.bench.more = rest.map(c => ({ name: esc(shortName(c.name)), role: c.role ? esc(String(c.role)) : "" }));
+  }
+  return { used };
+}
+
 /* -------- validation (build.js calls this before rendering) -------- */
 function validate(d) {
   const errors = [], warnings = [];
@@ -872,4 +926,4 @@ ${body}
 `;
 }
 
-module.exports = { render, validate };
+module.exports = { render, validate, fillBenchFromMatchEngine };

@@ -10,8 +10,9 @@
     "seat.roleTitle": "GHL booking: role they are hiring for",
     "call.start": "optional; GHL appointment start time, ISO 8601 with offset",
     "call.timeZone": "optional; IANA time zone for the labels (default America/New_York)",
-    "bench.vip": "MANUAL (Daniel): 3-5 pre-approved example cards",
-    "bench.more": "MANUAL, optional: wider-bench one-liners",
+    "bench.vip": "AUTO from matchEngine.candidates when present (build.js); otherwise MANUAL (Daniel): 3-5 pre-approved example cards. Hand-picked cards always override",
+    "bench.more": "AUTO: Match Engine candidates 6-11; or MANUAL, optional: wider-bench one-liners",
+    "matchEngine.candidates": "set by Make: the Match Engine intake response, untouched (shape in GHL-INTEGRATION.md)",
     "review.approvedBy": "MANUAL (Daniel), LAST step: name of who approved. While empty the page is a draft and is NOT built or published",
     "review.approvedAt": "MANUAL: approval date, YYYY-MM-DD"
   },

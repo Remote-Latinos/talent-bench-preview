@@ -12,7 +12,8 @@ GHL: customer books the sales call
        └─ Make (RL account)
             1. Custom webhook            receives the booking
             2. Set variables             slug, branch, call start, fallbacks
-            3. Create JSON               the lean prospect file
+            2b. HTTP: Match Engine       real bench candidates for the role
+            3. Create JSON               the lean prospect file (+ candidates)
             4. GitHub: get main sha
             5. GitHub: create branch     prospect/<slug>-<YYYYMMDDHHmm>
             6. GitHub: create file       system/prospects/<slug>.json
@@ -20,8 +21,9 @@ GHL: customer books the sales call
             8. GitHub: request review    Daniel (= the notification)
             error handler on 4–8 → email Daniel what failed
   └─ Cloudflare Pages builds the PR branch → preview URL with DRAFT banner
-  └─ Daniel, in the PR: fills bench cards (+ anything left in [[...]]),
-     sets review.approvedBy / approvedAt, merges
+  └─ Daniel, in the PR: checks the cards built from the Match Engine (or
+     fills them by hand if it returned none), sets review.approvedBy /
+     approvedAt, merges
   └─ main builds → live at offers.remotelatinos.com/<slug>
 ```
 
@@ -57,6 +59,16 @@ so Make learns the payload structure.
 | `branch` | `prospect/{{slug}}-{{formatDate(now; "YYYYMMDDHHmm")}}` |
 | `callStart` | appointment start as ISO 8601 **with offset**, e.g. `{{formatDate(parseDate(1.calendar.startTime; <format from sample>; 1.calendar.selectedTimezone); "YYYY-MM-DDTHH:mm:ssZ")}}` |
 
+**2b · HTTP › Make a request**: the Match Engine intake (spec on `main`:
+`docs/ghl-intake-webhook.md`). `POST …/api/prospect-pages/intake`, header
+`X-Intake-Secret`, body `{ bookingId, role, companyName, website, contactFirstName, appointmentTime }`.
+Parse the response. If it fails or returns no candidates, carry on: the page
+falls back to placeholder cards and stays blocked until Daniel fills them.
+
+The response must include the candidates as data, not only the page URL (see
+**Match Engine response contract** below). That change is made in Google AI
+Studio, not from this repo.
+
 **3 · JSON › Create JSON** (data structure = the lean schema). Missing values
 become placeholders so the build blocks until someone fills them:
 
@@ -76,6 +88,7 @@ become placeholders so the build blocks until someone fills them:
   "preparedDate": "{{formatDate(now; \"MMMM D, YYYY\")}}",
   "scheduleUrl": "<RL reschedule URL>",
   "email": "esteban@remotelatinos.com",
+  "matchEngine": { "candidates": {{2b.data.candidates}}, "pageUrl": "{{2b.data.url}}" },
   "bench": { "vip": [ 3 × the placeholder card from _new-prospect-lean.json ] }
 }
 ```
@@ -83,6 +96,41 @@ become placeholders so the build blocks until someone fills them:
 Do **not** send the contact's email or phone. They would be stored in the
 repo and are not shown on the page; `_source.ghlContactId` is enough to look
 the contact up.
+
+Pass the candidates array through untouched; do not map it field by field in
+Make. At build time `build.js` turns `matchEngine.candidates` into the
+"Examples of fit" cards (first 5 → `bench.vip`, next 6 → `bench.more`). It
+does this only when `bench.vip` is still all placeholders: hand-picked cards
+always win. Candidate text is escaped, names are cut to "First L.", and only
+http(s) video links are kept.
+
+### Match Engine response contract (to request in AI Studio)
+
+```json
+{
+  "url": "https://…/p/<token>",
+  "roleMatched": true,
+  "candidates": [
+    {
+      "name": "Ana G.",
+      "role": "Customer Service Specialist",
+      "country": "Colombia",
+      "city": "Medellín",
+      "englishLevel": "Near-native",
+      "yearsExperience": 4,
+      "summary": "One or two sentences on what they did.",
+      "skills": ["Zendesk", "HubSpot"],
+      "videoUrl": "https://…"
+    }
+  ]
+}
+```
+
+Only `name` is required per candidate; empty fields are left off the card.
+`name` should already be "First L.": the response is stored as-is in the
+prospect JSON in this repo, so a full name, email or phone would end up in
+git history even though the page never shows them.
+Order = best match first.
 
 **4–8 · GitHub › Make an API Call** (repo `Remote-Latinos/talent-bench-preview`)
 
@@ -99,7 +147,7 @@ The PR body checklist:
 ```
 New booking → draft offer page. Nothing is published until this is approved and merged.
 
-- [ ] Add 3–5 bench example cards (bench.vip)
+- [ ] Check the bench cards from the Match Engine (or add 3–5 by hand if none came back)
 - [ ] Fill anything still in [[...]]
 - [ ] Check the Cloudflare preview below (pink DRAFT banner)
 - [ ] Set review.approvedBy + review.approvedAt (YYYY-MM-DD), then merge
@@ -145,6 +193,8 @@ company). In that case, update the existing page by hand.
 ## Open items
 
 - Connect the **RL Make account** to Claude. Then build steps 1–8 there.
+- Match Engine returns `candidates` as data (AI Studio change), plus
+  `PROSPECT_INTAKE_SECRET` set in Railway.
 - GHL admin adds the workflow, and the role field's name is confirmed.
 - A bot GitHub account (or a Make email step) for the notification, plus org approval.
 - RL's general reschedule URL for `scheduleUrl`.
