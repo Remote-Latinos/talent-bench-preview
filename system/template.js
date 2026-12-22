@@ -229,6 +229,26 @@ footer{background:var(--aubergine);color:var(--ink-2-on-dark);padding:48px 0 54p
 .foot-meta{font-size:13.5px;line-height:1.7;text-align:right}
 .foot-meta a{color:var(--ink-on-dark);font-weight:600;text-decoration:none}
 .disclaimer{margin-top:36px;padding-top:22px;border-top:1px solid var(--line-on-dark);font-size:12px;color:var(--ink-2-on-dark);line-height:1.6}
+.hero-grid.solo{grid-template-columns:1fr;max-width:820px}
+.seat.solo,.why-grid.solo{grid-template-columns:1fr}
+.cand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:8px}
+.cand{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:30px 24px 24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.cand.vip{border-color:var(--royal);box-shadow:0 24px 60px -48px rgba(74,10,110,.8)}
+.cand .badge{position:absolute;top:-11px;left:22px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--magenta);color:#fff;padding:4px 11px;border-radius:100px}
+.cand-top{display:flex;gap:14px;align-items:center}
+.cand-av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:19px;color:#fff;background:linear-gradient(135deg,#8A1CC0,#4A0A6E)}
+.cand h3{font-family:var(--font-display);font-size:26px;line-height:1.05}
+.cand-role{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.cand-facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;font-weight:600;color:var(--royal)}
+.cand-sum{font-size:14.5px;color:var(--ink-2);flex:1}
+.cand .link{font-size:14px;font-weight:600;color:var(--purple);text-decoration:none;display:inline-flex;gap:7px;align-items:center}
+.cand .link:hover{text-decoration:underline}
+.more{margin-top:26px;border:1px solid var(--line);border-radius:4px;padding:22px 26px;background:var(--paper-2)}
+.more .k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta);margin-bottom:14px}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px}
+.more-item{font-size:14.5px;line-height:1.5}
+.more-item b{font-weight:600}
+.more-item span{color:var(--ink-2)}
 @media (max-width:900px){
   .hero-grid,.seat,.why-grid{grid-template-columns:1fr;gap:40px}
   .stats-grid{grid-template-columns:repeat(2,1fr);gap:28px 20px}
@@ -248,6 +268,8 @@ footer{background:var(--aubergine);color:var(--ink-2-on-dark);padding:48px 0 54p
   .day li{grid-template-columns:1fr;gap:3px}
   .foot-grid{flex-direction:column}
 }
+@media (max-width:900px){.cand-grid,.more-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cand-grid,.more-grid{grid-template-columns:1fr}}
 `;
 
 /* -------- small render helpers -------- */
@@ -285,8 +307,8 @@ function renderStories(items) {
         <div class="quote display">${s.quote}</div>
         <p class="body">${s.body}</p>
 ${stats}
-        <div class="who">${s.who} <span>&middot; ${s.whoSub}</span></div>
-        <a class="link" href="${s.link.href}">${s.link.label} <span>&rarr;</span></a>
+        <div class="who">${s.who} <span>&middot; ${s.whoSub}</span></div>${s.link && s.link.href ? `
+        <a class="link" href="${s.link.href}">${s.link.label} <span>&rarr;</span></a>` : ""}
       </div>`;
   });
 }
@@ -336,238 +358,572 @@ function renderFaq(faq) {
         </details>`);
 }
 
-/* -------- main render -------- */
-function render(d) {
-  const cost = renderCost(d.cost);
-  const heroChecklist = list(d.hero.checklist, c => `          <li><span class="ck">&check;</span> ${c}</li>`);
-  const roiRows = list(d.roi.rows, r => `          <div class="leak-row"><span class="lbl">${r.lbl}</span><span class="val">${r.val}</span></div>`);
-  const whyBody = list(d.why.bodyHtml, p => `        <p>${p}</p>`);
+/* -------- safety + small utilities -------- */
+// Plain-text escape. Used for fields that come from outside RL (GHL booking
+// form): in the lean layout they are text, never HTML.
+const esc = s => String(s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+// Joins the non-empty pieces with newlines (drops "", null, undefined, false, 0).
+const L = (...xs) => xs.filter(Boolean).join("\n");
+const has = arr => Array.isArray(arr) && arr.length > 0;
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${d.client.short} × Remote Latinos</title>
-<meta name="description" content="A co-branded offer page prepared for ${d.contact.name} at ${d.client.name} by Remote Latinos, ahead of a scheduled call." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<style>${CSS}</style>
-</head>
-<body>
+function normalizeUrl(u) {
+  let s = String(u || "").trim();
+  if (!s) return null;
+  if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+  try {
+    const url = new URL(s);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return url;
+  } catch (e) {
+    return null;
+  }
+}
 
-<header class="topbar">
+/* -------- call time: derive the three labels from an ISO start -------- */
+// GHL gives the appointment as a timestamp. If call.start is set and the
+// labels are not, build "Tue, Dec 22" / "4:30 PM ET" / "Tuesday, Dec 22 · 4:30 PM ET".
+const TZ_ABBR = {
+  "America/New_York": "ET", "America/Detroit": "ET", "America/Chicago": "CT",
+  "America/Denver": "MT", "America/Phoenix": "MT", "America/Los_Angeles": "PT",
+};
+function deriveCall(call) {
+  if (!call || !call.start || call.dayLabel) return call;
+  const dt = new Date(call.start);
+  if (isNaN(dt)) throw new Error(`call.start is not a valid date: "${call.start}"`);
+  const tz = call.timeZone || "America/New_York";
+  const f = o => new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: tz }, o)).format(dt);
+  const abbr = TZ_ABBR[tz] || f({ timeZoneName: "short" }).split(" ").pop();
+  const time = `${f({ hour: "numeric", minute: "2-digit" })} ${abbr}`;
+  return Object.assign({}, call, {
+    dayLabel: f({ weekday: "short", month: "short", day: "numeric" }),
+    time,
+    longLabel: `${f({ weekday: "long", month: "short", day: "numeric" })} &middot; ${time}`,
+  });
+}
+
+/* -------- lean layout: defaults derived from the booking -------- */
+// Applies only when "layout": "lean". The prospect JSON carries just the
+// booking basics + hand-picked bench examples; everything else below is
+// generic RL copy built from the company name and role.
+// DRAFT COPY — lock Esteban's exact wording before client use.
+const LEAN_STATS = [
+  { n: "2,000+", l: "companies served" },
+  { n: "1,300+", l: "applicants vetted every month" },
+  { n: "7&ndash;10 days", l: "to a hire at work" },
+  { n: "Under 4 days", l: "to your shortlist" },
+];
+const LEAN_STEPS = [
+  { h: "Our call", p: "We walk through these examples and what the right hire looks like for you." },
+  { h: "Kickoff interview", p: "We learn your business and write the playbook for the seat." },
+  { h: "The hunt", p: "3&ndash;5 finalists, each with a recorded video. You interview the ones you like." },
+  { h: "Launch", p: "Onboarding, a 30/60/90 plan, and your hire at work in 7&ndash;10 days." },
+];
+const LEAN_WHY = [
+  "Our first client was <b>HighLevel</b> &mdash; we placed its 37th employee. Since then, we've served <b>2,000+ companies.</b>",
+  "Every finalist is screened for near-native English &mdash; a written test, a recorded video and a live interview &mdash; before you meet them.",
+];
+
+function applyLean(src) {
+  const d = JSON.parse(JSON.stringify(src));
+  // Booking fields are untrusted plain text: escape once, here.
+  d.client = d.client || {};
+  d.client.name = esc(d.client.name || "");
+  d.client.short = d.client.short ? esc(d.client.short) : d.client.name;
+  if (d.client.suffix) d.client.suffix = esc(d.client.suffix);
+  if (d.client.address) d.client.address = esc(d.client.address);
+  const site = normalizeUrl(d.client.website);
+  d.client.website = site ? site.href : "";
+  if (d.contact && d.contact.name) d.contact.name = esc(d.contact.name);
+  d.seat = d.seat || {};
+  d.seat.roleTitle = esc(d.seat.roleTitle || "");
+
+  const co = d.client.short;
+  const role = d.seat.roleTitle;
+  const call = d.call && d.call.longLabel;
+
+  d.hero = Object.assign({
+    headlineHtml: `The caliber of <em>${role}</em> we&rsquo;d bring to ${co}.`,
+    subHtml: `Before we talk, meet a few people from our bench who fit this seat &mdash; near-native English, vetted, and pre-approved by our team. They show what &ldquo;great&rdquo; looks like for ${co}.`,
+    cta1: { label: "See the examples", href: "#bench" },
+    cta2: { label: call ? "About our call" : "Book a call", href: "#next" },
+    checklist: [
+      "Hand-picked examples of fit for this seat",
+      "Near-native English, screened before you meet anyone",
+      "A hire at work in 7&ndash;10 days",
+    ],
+  }, d.hero);
+  d.stats = d.stats || LEAN_STATS;
+  d.bench = Object.assign({
+    title: `People who fit your ${role} seat.`,
+    intro: "Hand-picked from our bench and pre-approved by our team. They are examples of fit &mdash; so you can see the caliber we hire &mdash; not a promise that these specific people are available.",
+    note: "Names shortened for privacy. Your finalists are hunted for your seat after the call.",
+  }, d.bench);
+  d.steps = d.steps || LEAN_STEPS;
+  d.stepsTitle = d.stepsTitle || "Four steps from this page to a hire at work.";
+  d.why = d.why || { bodyHtml: LEAN_WHY };
+  d.finalCta = Object.assign({
+    title: `Let&rsquo;s find your ${role}.`,
+    body: call
+      ? `See you ${call}. We&rsquo;ll walk through these examples and what the right hire looks like for ${co}. Bring your questions.`
+      : `Pick a time and we&rsquo;ll walk through these examples and what the right hire looks like for ${co}.`,
+    btn: call ? "Confirm our call" : "Book a call",
+  }, d.finalCta);
+  d.disclaimer = d.disclaimer ||
+    `${co} is a trademark of its owner. Remote Latinos is not affiliated with ${co}. Profiles shown are examples of fit from our bench, not a commitment that these specific people are available.`;
+  return d;
+}
+
+/* -------- Match Engine candidates → bench cards --------
+   Make stores the Match Engine response untouched in "matchEngine". build.js
+   calls this before validation. It fills bench.vip (and bench.more) only where
+   no hand-picked cards exist: a vip list that is missing, empty, or still all
+   [[placeholders]]. Hand-picked cards always win.
+   Candidate data comes from outside the repo, so everything is plain text,
+   escaped here; links must be http(s); names are cut to "First L." for privacy.
+   Expected shape (to confirm with the AI Studio change):
+     matchEngine.candidates[] = { name, role, country, city?, englishLevel,
+       yearsExperience, summary, skills[], videoUrl? }                      */
+const VIP_MAX = 5, MORE_MAX = 6;
+const isHole = v => typeof v === "string" && /\[\[.*?\]\]/.test(v);
+const onlyHoles = cards => !has(cards) || cards.every(c => !c || isHole(c.name));
+
+function shortName(full) {
+  const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "";
+  return parts.length === 1 ? parts[0] : `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.`;
+}
+
+function candidateToCard(c) {
+  const txt = v => (v == null || v === "" ? "" : esc(String(v).trim()));
+  const yrs = c.yearsExperience != null && c.yearsExperience !== "" ? Number(c.yearsExperience) : NaN;
+  const video = normalizeUrl(c.videoUrl);
+  const card = {
+    name: esc(shortName(c.name)),
+    role: txt(c.role),
+    location: [c.city, c.country].filter(Boolean).map(txt).join(", "),
+    years: Number.isFinite(yrs) && yrs > 0 ? `${yrs} yr${yrs === 1 ? "" : "s"} experience` : "",
+    english: txt(c.englishLevel),
+    summary: txt(c.summary),
+    skills: (Array.isArray(c.skills) ? c.skills : []).filter(Boolean).slice(0, 6).map(txt),
+    badge: "From our bench",
+  };
+  if (video && c.videoUrl) card.link = { label: "Watch the intro video", href: esc(video.href) };
+  return card;
+}
+
+function fillBenchFromMatchEngine(d) {
+  const cands = d.matchEngine && Array.isArray(d.matchEngine.candidates)
+    ? d.matchEngine.candidates.filter(c => c && shortName(c.name)) : [];
+  if (!cands.length) return { used: 0 };
+  d.bench = d.bench || {};
+  let used = 0;
+  if (onlyHoles(d.bench.vip)) {
+    d.bench.vip = cands.slice(0, VIP_MAX).map(candidateToCard);
+    used = d.bench.vip.length;
+    const rest = cands.slice(VIP_MAX, VIP_MAX + MORE_MAX);
+    if (onlyHoles(d.bench.more))
+      d.bench.more = rest.map(c => ({ name: esc(shortName(c.name)), role: c.role ? esc(String(c.role)) : "" }));
+  }
+  return { used };
+}
+
+/* -------- validation (build.js calls this before rendering) -------- */
+function validate(d) {
+  const errors = [], warnings = [];
+  if (!d.slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.slug))
+    errors.push(`"slug" must be lowercase letters, digits and dashes (got "${d.slug || ""}")`);
+  if (!d.client || !d.client.name) errors.push(`missing "client.name"`);
+  if (!d.scheduleUrl) errors.push(`missing "scheduleUrl"`);
+  if (!d.finalCta && d.layout !== "lean") errors.push(`missing "finalCta"`);
+  if (d.layout === "lean") {
+    if (!d.seat || !d.seat.roleTitle) errors.push(`missing "seat.roleTitle" (the role from the booking)`);
+    if (d.client && d.client.website && !normalizeUrl(d.client.website))
+      errors.push(`"client.website" is not a valid http(s) URL: "${d.client.website}"`);
+    const n = d.bench && Array.isArray(d.bench.vip) ? d.bench.vip.length : 0;
+    if (n === 0) errors.push(`"bench.vip" needs at least one example card (3-5 recommended)`);
+    else if (n < 3 || n > 5) warnings.push(`"bench.vip" has ${n} card(s); 3-5 recommended`);
+  }
+  if (d.review && d.review.approvedAt && !/^\d{4}-\d{2}-\d{2}$/.test(d.review.approvedAt))
+    errors.push(`"review.approvedAt" must be a date like 2026-12-17 (got "${d.review.approvedAt}")`);
+  if (d.call && d.call.start && !d.call.dayLabel && isNaN(new Date(d.call.start)))
+    errors.push(`"call.start" is not a valid date: "${d.call.start}"`);
+  return { errors, warnings };
+}
+
+/* -------- bench examples -------- */
+function initials(name) {
+  return String(name).replace(/<[^>]*>|&[^;]+;/g, "").split(/\s+/).filter(Boolean)
+    .slice(0, 2).map(w => w[0].toUpperCase()).join("");
+}
+function renderBenchCard(c) {
+  const facts = [c.location, c.years, c.english].filter(Boolean).map(x => `<span>${x}</span>`).join("");
+  return L(
+    `      <article class="cand vip">`,
+    `        <span class="badge">${c.badge || "Pre-approved"}</span>`,
+    `        <div class="cand-top">`,
+    `          <div class="cand-av" aria-hidden="true">${initials(c.name)}</div>`,
+    `          <div><h3>${c.name}</h3>${c.role ? `<div class="cand-role">${c.role}</div>` : ""}</div>`,
+    `        </div>`,
+    facts && `        <div class="cand-facts">${facts}</div>`,
+    c.summary && `        <p class="cand-sum">${c.summary}</p>`,
+    has(c.skills) && `        <div class="chips">${chips(c.skills)}</div>`,
+    c.link && c.link.href && `        <a class="link" href="${c.link.href}">${c.link.label || "Watch the intro video"} <span>&rarr;</span></a>`,
+    `      </article>`);
+}
+function renderBenchMore(more) {
+  return list(more, m => `          <div class="more-item"><b>${m.name}</b>${m.role ? ` <span>&middot; ${m.role}</span>` : ""}${m.note ? `<br><span>${m.note}</span>` : ""}</div>`);
+}
+
+/* -------- sections (each returns "" when its data is absent) -------- */
+const eyebrow = (n, label) => `    <span class="eyebrow"><span class="num">${n}</span> ${label}</span>`;
+const preparedFor = (d, sep) =>
+  d.contact && d.contact.name ? `${d.contact.name}${sep}${d.client.name}` : d.client.name;
+
+function sectionHeader(d) {
+  const pill = d.call && d.call.dayLabel
+    ? `\n    <a class="call-pill" href="#next"><span class="dot"></span> ${d.call.dayLabel} &middot; ${d.call.time}</a>`
+    : "";
+  return `<header class="topbar">
   <div class="wrap">
     <div class="cobrand">
       <span class="mark"><span class="mono-r">R</span><span class="wordmark">Remote Latinos<small>Talent Hunt</small></span></span>
       <span class="cross">&times;</span>
       <span class="client-mark"><b>${d.client.short}</b>${d.client.suffix ? " " + d.client.suffix : ""}</span>
-    </div>
-    <a class="call-pill" href="#next"><span class="dot"></span> ${d.call.dayLabel} &middot; ${d.call.time}</a>
+    </div>${pill}
   </div>
-</header>
+</header>`;
+}
 
-<section class="hero on-dark">
+function sectionHero(d) {
+  const h = d.hero || {};
+  const r = d.roi;
+  const ctas = [
+    h.cta1 && `          <a class="btn btn-primary" href="${h.cta1.href}">${h.cta1.label} <span class="btn-arrow">&rarr;</span></a>`,
+    h.cta2 && `          <a class="btn btn-ghost" href="${h.cta2.href}">${h.cta2.label}</a>`,
+  ].filter(Boolean);
+  const aside = r && L(
+    `      <aside class="leak">`,
+    `        <div class="leak-head">`,
+    r.badge && `          <span class="leak-badge">${r.badge}</span>`,
+    r.title && `          <h3 class="display">${r.title}</h3>`,
+    `        </div>`,
+    `        <div class="leak-rows">`,
+    list(r.rows, x => `          <div class="leak-row"><span class="lbl">${x.lbl}</span><span class="val">${x.val}</span></div>`),
+    r.highlight && `          <div class="leak-row hl"><span class="lbl">${r.highlight.lbl}</span><span class="val">${r.highlight.val}</span></div>`,
+    `        </div>`,
+    r.foot && `        <p class="leak-foot">${r.foot}</p>`,
+    `      </aside>`);
+  return L(
+`<section class="hero on-dark">
   <div class="wrap">
-    <p class="prep">Prepared for ${d.contact.name} &middot; ${d.client.name}</p>
-    <div class="hero-grid">
-      <div>
-        <h1 class="display h-lead">${d.hero.headlineHtml}</h1>
-        <p class="sub">${d.hero.subHtml}</p>
-        <p class="callline">Our follow-up call: <b>${d.call.longLabel}</b></p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="${d.hero.cta1.href}">${d.hero.cta1.label} <span class="btn-arrow">&rarr;</span></a>
-          <a class="btn btn-ghost" href="${d.hero.cta2.href}">${d.hero.cta2.label}</a>
-        </div>
-        <ul class="checklist">
-${heroChecklist}
-        </ul>
-        <p class="priceline">${d.hero.priceLineHtml}</p>
-      </div>
-      <aside class="leak">
-        <div class="leak-head">
-          <span class="leak-badge">${d.roi.badge}</span>
-          <h3 class="display">${d.roi.title}</h3>
-        </div>
-        <div class="leak-rows">
-${roiRows}
-          <div class="leak-row hl"><span class="lbl">${d.roi.highlight.lbl}</span><span class="val">${d.roi.highlight.val}</span></div>
-        </div>
-        <p class="leak-foot">${d.roi.foot}</p>
-      </aside>
-    </div>
+    <p class="prep">Prepared for ${preparedFor(d, " &middot; ")}</p>
+    <div class="hero-grid${r ? "" : " solo"}">
+      <div>`,
+    h.headlineHtml && `        <h1 class="display h-lead">${h.headlineHtml}</h1>`,
+    h.subHtml && `        <p class="sub">${h.subHtml}</p>`,
+    d.call && d.call.longLabel && `        <p class="callline">Our follow-up call: <b>${d.call.longLabel}</b></p>`,
+    ctas.length && L(`        <div class="cta-row">`, ...ctas, `        </div>`),
+    has(h.checklist) && L(`        <ul class="checklist">`,
+      list(h.checklist, c => `          <li><span class="ck">&check;</span> ${c}</li>`),
+      `        </ul>`),
+    h.priceLineHtml && `        <p class="priceline">${h.priceLineHtml}</p>`,
+    `      </div>`,
+    aside,
+`    </div>
   </div>
-</section>
+</section>`);
+}
 
-<section class="stats">
+function sectionStats(d) {
+  if (!has(d.stats)) return "";
+  return `<section class="stats">
   <div class="wrap">
     <div class="stats-grid">
 ${renderStats(d.stats)}
     </div>
   </div>
-</section>
+</section>`;
+}
 
-<section>
-  <div class="wrap">
-    <span class="eyebrow"><span class="num">01</span> What you told us</span>
-    <h2 class="display h-sec">${d.diagnosis.title}</h2>
-    <p class="intro-line">${d.diagnosis.intro}</p>
-    <div class="pain-grid">
-${renderPains(d.diagnosis.pains)}
-    </div>
-    <div class="goal">
+function sectionBench(d, num) {
+  const b = d.bench;
+  if (!b || !has(b.vip)) return "";
+  return L(
+`<section id="bench">
+  <div class="wrap">`,
+    eyebrow(num(), "Examples of fit"),
+    b.title && `    <h2 class="display h-sec">${b.title}</h2>`,
+    b.intro && `    <p class="intro-line">${b.intro}</p>`,
+    `    <div class="cand-grid">`,
+    list(b.vip, renderBenchCard),
+    `    </div>`,
+    has(b.more) && L(`    <div class="more">`,
+      `      <span class="k">${b.moreTitle || "More from the bench"}</span>`,
+      `      <div class="more-grid">`, renderBenchMore(b.more), `      </div>`,
+      `    </div>`),
+    b.note && `    <p class="foot-note">${b.note}</p>`,
+`  </div>
+</section>`);
+}
+
+function sectionDiagnosis(d, num) {
+  const x = d.diagnosis;
+  if (!x || !has(x.pains)) return "";
+  return L(
+`<section>
+  <div class="wrap">`,
+    eyebrow(num(), "What you told us"),
+    x.title && `    <h2 class="display h-sec">${x.title}</h2>`,
+    x.intro && `    <p class="intro-line">${x.intro}</p>`,
+`    <div class="pain-grid">
+${renderPains(x.pains)}
+    </div>`,
+    x.goal && `    <div class="goal">
       <span class="eyebrow">Your goal</span>
-      <p class="display">${d.diagnosis.goal}</p>
+      <p class="display">${x.goal}</p>
+    </div>`,
+`  </div>
+</section>`);
+}
+
+function sectionMatrix(d, num) {
+  const x = d.matrix;
+  if (!x || !has(x.rows)) return "";
+  return L(
+`<section style="background:var(--paper-2)">
+  <div class="wrap">`,
+    eyebrow(num(), "Problem to promise"),
+    `    <h2 class="display h-sec">Every problem you named, matched to what we do about it.</h2>`,
+    x.intro && `    <p class="intro-line">${x.intro}</p>`,
+`    <div class="matrix">
+${renderMatrix(x.rows)}
     </div>
   </div>
-</section>
+</section>`);
+}
 
-<section style="background:var(--paper-2)">
-  <div class="wrap">
-    <span class="eyebrow"><span class="num">02</span> Problem to promise</span>
-    <h2 class="display h-sec">Every problem you named, matched to what we do about it.</h2>
-    <p class="intro-line">${d.matrix.intro}</p>
-    <div class="matrix">
-${renderMatrix(d.matrix.rows)}
-    </div>
+function sectionSeat(d, num) {
+  const s = d.seat;
+  if (!s || !s.title) return ""; // lean pages carry only seat.roleTitle: no seat section
+  const day = has(s.day) && L(
+    `      <div>`,
+    `        <span class="eyebrow" style="color:var(--royal)">A sample day (Eastern)</span>`,
+    `        <ul class="day">`, renderDay(s.day), `        </ul>`,
+    s.dayNote && `        <p class="foot-note">${s.dayNote}</p>`,
+    `      </div>`);
+  return L(
+`<section>
+  <div class="wrap">`,
+    eyebrow(num(), "The seat"),
+    `    <h2 class="display h-sec">${s.title}</h2>`,
+    s.intro && `    <p class="intro-line">${s.intro}</p>`,
+    `    <div class="seat${day ? "" : " solo"}">`,
+    `      <div class="seat-card">`,
+    `        <div class="sc-head">`,
+    `          <h3 class="display">${s.roleTitle}</h3>`,
+    s.meta && `          <div class="meta">${s.meta}</div>`,
+    `        </div>`,
+    s.owns && `        <div class="sc-block"><div class="k">Owns</div><p>${s.owns}</p></div>`,
+    has(s.worksIn) && `        <div class="sc-block"><div class="k">Works in</div><div class="chips">${chips(s.worksIn)}</div></div>`,
+    has(s.sells) && `        <div class="sc-block"><div class="k">${s.sellsLabel || "Sells what you print"}</div><div class="chips">${chips(s.sells)}</div></div>`,
+    has(s.hireFor) && `        <div class="sc-block"><div class="k">We hire for</div><div class="chips">${chips(s.hireFor)}</div></div>`,
+    `      </div>`,
+    day,
+`    </div>
   </div>
-</section>
+</section>`);
+}
 
-<section>
-  <div class="wrap">
-    <span class="eyebrow"><span class="num">03</span> The seat</span>
-    <h2 class="display h-sec">${d.seat.title}</h2>
-    <p class="intro-line">${d.seat.intro}</p>
-    <div class="seat">
-      <div class="seat-card">
-        <div class="sc-head">
-          <h3 class="display">${d.seat.roleTitle}</h3>
-          <div class="meta">${d.seat.meta}</div>
-        </div>
-        <div class="sc-block"><div class="k">Owns</div><p>${d.seat.owns}</p></div>
-        <div class="sc-block"><div class="k">Works in</div><div class="chips">${chips(d.seat.worksIn)}</div></div>
-        <div class="sc-block"><div class="k">${d.seat.sellsLabel || "Sells what you print"}</div><div class="chips">${chips(d.seat.sells)}</div></div>
-        <div class="sc-block"><div class="k">We hire for</div><div class="chips">${chips(d.seat.hireFor)}</div></div>
-      </div>
-      <div>
-        <span class="eyebrow" style="color:var(--royal)">A sample day (Eastern)</span>
-        <ul class="day">
-${renderDay(d.seat.day)}
-        </ul>
-        <p class="foot-note">${d.seat.dayNote}</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="stories" id="stories">
-  <div class="wrap">
-    <span class="eyebrow"><span class="num">04</span> Owners like you</span>
-    <h2 class="display h-sec">They had your problems. Here's what happened.</h2>
-    <p class="intro-line">${d.stories.intro}</p>
-    <div class="story-grid">
-${renderStories(d.stories.items)}
-      <div class="coach">
+function sectionStories(d, num) {
+  const x = d.stories;
+  if (!x || !has(x.items)) return "";
+  return L(
+`<section class="stories" id="stories">
+  <div class="wrap">`,
+    eyebrow(num(), "Owners like you"),
+    `    <h2 class="display h-sec">They had your problems. Here's what happened.</h2>`,
+    x.intro && `    <p class="intro-line">${x.intro}</p>`,
+    `    <div class="story-grid">`,
+    renderStories(x.items),
+    x.coach && `      <div class="coach">
         <span class="k">Who coaches your specialist</span>
-        <p>${d.stories.coach}</p>
-      </div>
-    </div>
+        <p>${x.coach}</p>
+      </div>`,
+`    </div>
   </div>
-</section>
+</section>`);
+}
 
-<section id="options">
-  <div class="wrap">
-    <span class="eyebrow"><span class="num">05</span> Your two options</span>
-    <h2 class="display h-sec">Pick how much you want off your plate.</h2>
-    <p class="intro-line">${d.options.intro}</p>
-    <div class="plans">
-${list(d.options.plans, renderPlan)}
-    </div>
-    <div class="addon">
+function sectionOptions(d, num) {
+  const o = d.options;
+  if (!o || !has(o.plans)) return "";
+  const a = o.addon;
+  return L(
+`<section id="options">
+  <div class="wrap">`,
+    eyebrow(num(), "Your two options"),
+    `    <h2 class="display h-sec">Pick how much you want off your plate.</h2>`,
+    o.intro && `    <p class="intro-line">${o.intro}</p>`,
+`    <div class="plans">
+${list(o.plans, renderPlan)}
+    </div>`,
+    a && `    <div class="addon">
       <div class="addon-top">
-        <h3 class="display">${d.options.addon.title}</h3>
-        <span class="addon-price"><span class="was">${d.options.addon.was}</span><span class="now">${d.options.addon.now}</span> <span class="per">${d.options.addon.per}</span></span>
+        <h3 class="display">${a.title}</h3>
+        <span class="addon-price"><span class="was">${a.was}</span><span class="now">${a.now}</span> <span class="per">${a.per}</span></span>
       </div>
-      <p>${d.options.addon.sum}</p>
+      <p>${a.sum}</p>
       <div class="agents">
-${renderAgents(d.options.addon.agents)}
+${renderAgents(a.agents)}
       </div>
-      <p class="pnote">${d.options.addon.note}</p>
-    </div>
-  </div>
-</section>
+      <p class="pnote">${a.note}</p>
+    </div>`,
+`  </div>
+</section>`);
+}
 
-<section style="background:var(--paper-2)">
-  <div class="wrap">
-    <span class="eyebrow"><span class="num">06</span> Year one, side by side</span>
-    <h2 class="display h-sec">${d.cost.title}</h2>
-    <div class="tablewrap">
+function sectionCost(d, num) {
+  if (!d.cost || !has(d.cost.rows)) return "";
+  const cost = renderCost(d.cost);
+  return L(
+`<section style="background:var(--paper-2)">
+  <div class="wrap">`,
+    eyebrow(num(), "Year one, side by side"),
+    `    <h2 class="display h-sec">${d.cost.title}</h2>`,
+`    <div class="tablewrap">
       <table class="cost">
         <thead><tr>${cost.head}</tr></thead>
         <tbody>
 ${cost.body}
         </tbody>
       </table>
-    </div>
-    <p class="tfoot-note">${d.cost.foot}</p>
-  </div>
-</section>
+    </div>`,
+    d.cost.foot && `    <p class="tfoot-note">${d.cost.foot}</p>`,
+`  </div>
+</section>`);
+}
 
-<section>
-  <div class="wrap">
-    <span class="eyebrow"><span class="num">07</span> How we start</span>
-    <h2 class="display h-sec">Four steps from this page to a specialist on your phones.</h2>
-    <div class="steps">
+function sectionSteps(d, num) {
+  if (!has(d.steps)) return "";
+  return L(
+`<section>
+  <div class="wrap">`,
+    eyebrow(num(), "How we start"),
+    `    <h2 class="display h-sec">${d.stepsTitle || "Four steps from this page to a specialist on your phones."}</h2>`,
+`    <div class="steps">
 ${renderSteps(d.steps)}
     </div>
   </div>
-</section>
+</section>`);
+}
 
-<section class="why">
-  <div class="wrap">
-    <span class="eyebrow"><span class="num">08</span> Why Remote Latinos</span>
-    <h2 class="display h-sec">We've done this before.</h2>
-    <div class="why-grid">
-      <div class="why-body">
-${whyBody}
-      </div>
-      <div class="faq">
-${renderFaq(d.why.faq)}
-      </div>
-    </div>
+function sectionWhy(d, num) {
+  const w = d.why;
+  if (!w || (!has(w.bodyHtml) && !has(w.faq))) return "";
+  return L(
+`<section class="why">
+  <div class="wrap">`,
+    eyebrow(num(), "Why Remote Latinos"),
+    `    <h2 class="display h-sec">We've done this before.</h2>`,
+    `    <div class="why-grid${has(w.faq) ? "" : " solo"}">`,
+    has(w.bodyHtml) && L(`      <div class="why-body">`, list(w.bodyHtml, p => `        <p>${p}</p>`), `      </div>`),
+    has(w.faq) && L(`      <div class="faq">`, renderFaq(w.faq), `      </div>`),
+`    </div>
   </div>
-</section>
+</section>`);
+}
 
-<section class="final on-dark" id="next">
-  <div class="wrap narrow">
-    <h2 class="display">${d.finalCta.title}</h2>
-    <p>${d.finalCta.body}</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="${d.scheduleUrl}">${d.finalCta.btn} <span class="btn-arrow">&rarr;</span></a>
-    </div>
-    <p class="sched">Need a different time? <a href="${d.scheduleUrl}">Pick one here.</a></p>
-    <p class="email">Questions before then: <a href="mailto:${d.email}">${d.email}</a></p>
-  </div>
-</section>
+function sectionFinal(d) {
+  const f = d.finalCta;
+  if (!f) return "";
+  return L(
+`<section class="final on-dark" id="next">
+  <div class="wrap narrow">`,
+    f.title && `    <h2 class="display">${f.title}</h2>`,
+    f.body && `    <p>${f.body}</p>`,
+`    <div class="cta-row">
+      <a class="btn btn-primary" href="${d.scheduleUrl}">${f.btn} <span class="btn-arrow">&rarr;</span></a>
+    </div>`,
+    d.call && d.call.longLabel && `    <p class="sched">Need a different time? <a href="${d.scheduleUrl}">Pick one here.</a></p>`,
+    d.email && `    <p class="email">Questions before then: <a href="mailto:${d.email}">${d.email}</a></p>`,
+`  </div>
+</section>`);
+}
 
-<footer>
+function sectionFooter(d) {
+  const site = normalizeUrl(d.client.website);
+  const meta = [
+    `Prepared for ${preparedFor(d, ", ")}`,
+    [d.client.address, d.preparedDate].filter(Boolean).join(" &middot; "),
+    site && `<a href="${esc(site.href)}">${esc(site.hostname.replace(/^www\./, ""))}</a>`,
+    d.email && `<a href="mailto:${d.email}">${d.email}</a>`,
+  ].filter(Boolean).join("<br>\n        ");
+  return L(
+`<footer>
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-cobrand"><span class="mono-r">R</span> Remote Latinos <span class="cross" style="color:var(--ink-2-on-dark)">&times;</span> ${d.client.short}</div>
       <div class="foot-meta">
-        Prepared for ${d.contact.name}, ${d.client.name}<br>
-        ${d.client.address} &middot; ${d.preparedDate}<br>
-        <a href="mailto:${d.email}">${d.email}</a>
+        ${meta}
       </div>
-    </div>
-    <p class="disclaimer">${d.disclaimer}</p>
-  </div>
-</footer>
+    </div>`,
+    d.disclaimer && `    <p class="disclaimer">${d.disclaimer}</p>`,
+`  </div>
+</footer>`);
+}
+
+/* -------- main render -------- */
+// Two layouts share one template:
+//   full (default) — the call-notes page; every section renders if its data is present.
+//   lean ("layout": "lean") — booking basics + bench examples; see applyLean().
+// Sections without data are left out and the numbered eyebrows renumber.
+// opts.draft: unapproved preview: adds noindex and a DRAFT banner (build.js --preview only).
+function render(input, opts = {}) {
+  let d = Object.assign({}, input, { call: deriveCall(input.call) });
+  if (d.layout === "lean") d = applyLean(d);
+  if (!d.client.short) d.client = Object.assign({}, d.client, { short: d.client.name });
+
+  let k = 0;
+  const num = () => String(++k).padStart(2, "0");
+  const body = [
+    sectionHeader(d),
+    sectionHero(d),
+    sectionStats(d),
+    sectionBench(d, num),
+    sectionDiagnosis(d, num),
+    sectionMatrix(d, num),
+    sectionSeat(d, num),
+    sectionStories(d, num),
+    sectionOptions(d, num),
+    sectionCost(d, num),
+    sectionSteps(d, num),
+    sectionWhy(d, num),
+    sectionFinal(d),
+    sectionFooter(d),
+  ].filter(Boolean).join("\n\n");
+
+  const forWhom = d.contact && d.contact.name ? `${d.contact.name} at ${d.client.name}` : d.client.name;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />${opts.draft ? '\n<meta name="robots" content="noindex, nofollow" />' : ""}
+<title>${opts.draft ? "[DRAFT] " : ""}${d.client.short} × Remote Latinos</title>
+<meta name="description" content="A co-branded offer page prepared for ${forWhom} by Remote Latinos, ahead of a scheduled call." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>${CSS}</style>
+</head>
+<body>
+${opts.draft ? '\n<div style="position:sticky;top:0;z-index:100;background:#DB0154;color:#fff;text-align:center;font:600 13px/1.4 Inter,sans-serif;letter-spacing:.06em;padding:9px 16px">DRAFT &mdash; NOT APPROVED. Internal preview only. Do not send.</div>\n' : ""}
+${body}
 
 </body>
 </html>
 `;
 }
 
-module.exports = { render };
+module.exports = { render, validate, fillBenchFromMatchEngine };

@@ -1,0 +1,73 @@
+{
+  "_README": "LEAN prospect page: booking basics + hand-picked bench examples, no pricing, no call-specific sections. Copy to <client-slug>.json (no leading underscore). The booking fields (client.*, contact.*, seat.roleTitle) are PLAIN TEXT, not HTML: the template escapes them. Bench cards may use inline HTML like other content fields. Every [[...]] placeholder must be replaced: build.js refuses to build a page that still has one. Hero, stats, steps, 'why' copy, final CTA and disclaimer are generated from the company name and role (see applyLean in template.js). Add any of those keys here to override them for this prospect.",
+  "_fieldSources": {
+    "slug": "derived: slugify(company name) [+ '-' + city if needed]; lowercase, digits, dashes; must match the filename",
+    "client.name": "GHL booking: company name",
+    "client.short": "optional; brand name shown in the co-brand header (defaults to client.name)",
+    "client.website": "GHL booking: website (with or without https://)",
+    "contact.name": "optional; GHL contact first + last name",
+    "_source": "set by Make: GHL contact id + appointment id, for lookup. No email/phone is stored in the repo",
+    "seat.roleTitle": "GHL booking: role they are hiring for",
+    "call.start": "optional; GHL appointment start time, ISO 8601 with offset",
+    "call.timeZone": "optional; IANA time zone for the labels (default America/New_York)",
+    "bench.vip": "AUTO from matchEngine.candidates when present (build.js); otherwise MANUAL (Daniel): 3-5 pre-approved example cards. Hand-picked cards always override",
+    "bench.more": "AUTO: Match Engine candidates 6-11; or MANUAL, optional: wider-bench one-liners",
+    "matchEngine.candidates": "set by Make: the Match Engine intake response, untouched (shape in GHL-INTEGRATION.md)",
+    "review.approvedBy": "MANUAL (Daniel), LAST step: name of who approved. While empty the page is a draft and is NOT built or published",
+    "review.approvedAt": "MANUAL: approval date, YYYY-MM-DD"
+  },
+
+  "_source": { "ghlContactId": "", "ghlAppointmentId": "" },
+  "layout": "lean",
+  "review": { "approvedBy": "", "approvedAt": "" },
+  "slug": "client-slug-here",
+  "client": {
+    "name": "[[Company name]]",
+    "website": "[[company.com]]"
+  },
+  "contact": { "name": "[[First Last]]" },
+  "seat": { "roleTitle": "[[Role from booking]]" },
+  "call": {
+    "start": "2026-12-22T16:30:00-05:00",
+    "timeZone": "America/New_York"
+  },
+  "preparedDate": "[[Month D, YYYY]]",
+  "scheduleUrl": "https://a-players.remotelatinos.com/schedule-call-...",
+  "email": "esteban@remotelatinos.com",
+
+  "bench": {
+    "vip": [
+      {
+        "name": "[[First name + last initial]]",
+        "role": "[[Their role, e.g. Customer Service Specialist]]",
+        "location": "[[City, Country]]",
+        "years": "[[N yrs experience]]",
+        "english": "Near-native English",
+        "summary": "[[One or two sentences: what they did and why they fit this seat.]]",
+        "skills": ["[[Tool or skill]]", "[[Tool or skill]]", "[[Tool or skill]]"],
+        "link": { "label": "Watch the intro video", "href": "[[https://...]]" }
+      },
+      {
+        "name": "[[First name + last initial]]",
+        "role": "[[Their role]]",
+        "location": "[[City, Country]]",
+        "years": "[[N yrs experience]]",
+        "english": "Near-native English",
+        "summary": "[[Why they fit.]]",
+        "skills": ["[[Tool or skill]]", "[[Tool or skill]]"]
+      },
+      {
+        "name": "[[First name + last initial]]",
+        "role": "[[Their role]]",
+        "location": "[[City, Country]]",
+        "years": "[[N yrs experience]]",
+        "english": "Near-native English",
+        "summary": "[[Why they fit.]]",
+        "skills": ["[[Tool or skill]]", "[[Tool or skill]]"]
+      }
+    ],
+    "more": [
+      { "name": "[[First name + last initial]]", "role": "[[Their role]]", "note": "[[optional one-liner]]" }
+    ]
+  }
+}
