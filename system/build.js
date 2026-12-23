@@ -80,9 +80,17 @@ function build(file) {
     console.log(`  – ${data.slug.padEnd(28)} draft: waiting for review.approvedBy, not built (see it with --preview)`);
     return "skipped";
   }
+  // "published": false takes a page offline (e.g. the call already happened)
+  // without deleting its file; it can still be viewed with --preview.
+  const unpublished = data.published === false;
+  if (unpublished && !PREVIEW) {
+    fs.rmSync(outDir, { recursive: true, force: true });
+    console.log(`  – ${data.slug.padEnd(28)} unpublished ("published": false), not built`);
+    return "skipped";
+  }
   let html;
   try {
-    html = render(data, { draft: !approved });
+    html = render(data, { draft: !approved || unpublished });
   } catch (e) {
     console.error(`  ✗ ${file}: render failed — ${e.message}`);
     return "failed";
@@ -90,7 +98,7 @@ function build(file) {
   fs.mkdirSync(outDir, { recursive: true });
   const outFile = path.join(outDir, "index.html");
   fs.writeFileSync(outFile, html, "utf8");
-  console.log(`  ✓ ${data.slug.padEnd(28)} → dist/${data.slug}/index.html  (${(html.length / 1024).toFixed(0)} KB)${approved ? "" : "  [DRAFT preview, not approved]"}`);
+  console.log(`  ✓ ${data.slug.padEnd(28)} → dist/${data.slug}/index.html  (${(html.length / 1024).toFixed(0)} KB)${unpublished ? "  [unpublished, preview only]" : approved ? "" : "  [DRAFT preview, not approved]"}`);
   return "built";
 }
 
@@ -106,8 +114,13 @@ if (only) {
   }
 }
 
+// The site root has no page of its own: send visitors to the main site. This
+// also keeps dist/ non-empty, which Cloudflare Pages needs to deploy.
+fs.mkdirSync(DIST, { recursive: true });
+fs.writeFileSync(path.join(DIST, "_redirects"), "/ https://remotelatinos.com/ 302\n", "utf8");
+
 console.log(`Building ${files.length} page(s)${PREVIEW ? " — PREVIEW: drafts included, do not deploy" : ""}:`);
 const tally = { built: 0, skipped: 0, failed: 0 };
 for (const f of files) tally[build(f)]++;
-console.log(`Done — ${tally.built} built, ${tally.skipped} waiting for approval, ${tally.failed} failed.`);
+console.log(`Done — ${tally.built} built, ${tally.skipped} skipped (draft or unpublished), ${tally.failed} failed.`);
 process.exit(tally.failed ? 1 : 0);
