@@ -12,11 +12,14 @@
 
 const CSS = `
 :root{
-  --ink:#1C0A24;--ink-2:#5B4A66;--paper:#FBF7F3;--paper-2:#F2EAF0;
-  --aubergine:#230733;--royal:#4A0A6E;--purple:#8A1CC0;--magenta:#DB0154;
-  --line:rgba(28,10,36,.14);--line-soft:rgba(28,10,36,.08);
-  --line-on-dark:rgba(255,255,255,.16);--ink-on-dark:#F4ECF4;--ink-2-on-dark:#C6B2CE;--ok:#1F7A54;
-  --font-display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  /* Talent Hunt Pro brand (Esteban): plum display, purple pill buttons,
+     pink as a small accent only, lavender / white grounds. The old dark
+     tokens now point at light values, so every former dark band is light. */
+  --ink:#2B0F3A;--ink-2:#5F5269;--paper:#FFFFFF;--paper-2:#F9F2FB;
+  --aubergine:#F9F2FB;--royal:#480068;--purple:#7E00B0;--magenta:#DB0154;
+  --line:rgba(72,0,104,.14);--line-soft:rgba(72,0,104,.08);
+  --line-on-dark:rgba(72,0,104,.14);--ink-on-dark:#2B0F3A;--ink-2-on-dark:#5F5269;--ok:#1F7A54;
+  --font-display:"Trebuchet MS","Lucida Grande","Segoe UI",sans-serif;
   --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   color-scheme:light;
 }
@@ -76,7 +79,7 @@ a{color:inherit}
 .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
 .checklist{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:13px}
 .checklist li{display:flex;gap:13px;align-items:flex-start;font-size:15.5px;color:var(--ink-on-dark)}
-.checklist .ck{flex:none;width:21px;height:21px;border-radius:50%;border:1.5px solid #FF6FA3;color:#FF6FA3;display:grid;place-items:center;font-size:12px;margin-top:2px}
+.checklist .ck{flex:none;width:21px;height:21px;border-radius:50%;border:1.5px solid var(--magenta);color:var(--magenta);display:grid;place-items:center;font-size:12px;margin-top:2px}
 .priceline{font-size:14px;color:var(--ink-2-on-dark);border-top:1px solid var(--line-on-dark);padding-top:22px;max-width:46ch}
 .priceline b{color:var(--ink-on-dark);font-weight:600}
 .leak{background:var(--paper);color:var(--ink);border-radius:4px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(0,0,0,.6)}
@@ -249,6 +252,74 @@ footer{background:var(--aubergine);color:var(--ink-2-on-dark);padding:48px 0 54p
 .more-item{font-size:14.5px;line-height:1.5}
 .more-item b{font-weight:600}
 .more-item span{color:var(--ink-2)}
+/* ---- Talent Hunt Pro theme overrides ---- */
+.display{font-weight:700;color:var(--royal);line-height:1.12;letter-spacing:-.005em}
+.display em{font-style:normal;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.h-lead{font-size:clamp(32px,4.6vw,50px)}
+.h-sec{font-size:clamp(27px,3.6vw,40px)}
+.on-dark .eyebrow,.goal .eyebrow{color:var(--magenta)}
+.on-dark .eyebrow::before,.goal .eyebrow::before{background:var(--magenta)}
+.btn{border-radius:100px;font-size:16px;padding:15px 30px}
+.btn-primary:hover{background:#6A0096}
+.btn-ghost{border-color:var(--royal);color:var(--royal)}
+.btn-ghost:hover{border-color:var(--royal);background:rgba(72,0,104,.05)}
+.btn-dark{background:var(--purple);color:#fff}
+.btn-dark:hover{background:#6A0096}
+:focus-visible{border-radius:8px}
+.topbar{background:var(--paper-2);border-bottom:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:14px}
+.topbar .wrap{background:#fff;border:1px solid var(--line-soft);border-radius:100px;box-shadow:0 14px 34px -22px rgba(72,0,104,.45);min-height:74px;padding:10px 12px 10px 26px}
+.rl-logo{height:40px;width:auto;display:block}
+.client-mark b{font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--royal)}
+.client-logo{height:38px;width:auto;max-width:170px;object-fit:contain;display:block}
+.call-pill{background:var(--purple);color:#fff;border:none;padding:13px 24px;font-size:15px}
+.call-pill .dot{background:#fff}
+.call-pill:hover{background:#6A0096}
+.mono-r{background:var(--purple);font-family:var(--font-body);font-weight:700;font-size:15px}
+.hero .prep{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:9px 18px;color:var(--royal);letter-spacing:.08em;font-size:12.5px;font-weight:700}
+.hero .prep::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--magenta);flex:none}
+.callline{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:11px 20px;font-size:15.5px;color:var(--ink)}
+.callline::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--magenta);flex:none}
+.callline b{color:var(--ink)}
+.checklist li{color:var(--ink)}
+.checklist .ck{border:none;width:auto;height:auto;color:var(--purple);font-size:16px;font-weight:700;margin-top:1px}
+.priceline{border-top:none;padding-top:0;color:var(--ink-2)}
+.priceline b{color:var(--ink)}
+.leak{border-radius:20px;border:1px solid var(--line-soft);box-shadow:0 26px 60px -38px rgba(72,0,104,.4);overflow:visible;position:relative}
+.leak-head{padding:30px 26px 18px}
+.leak-badge{position:absolute;top:-17px;right:18px;margin:0;background:var(--magenta);color:#fff;border-radius:100px;padding:9px 17px;font-size:13.5px;font-weight:700;letter-spacing:0;text-transform:none;box-shadow:0 10px 22px -12px rgba(219,1,84,.6)}
+.leak-head h3{font-weight:700;font-size:21px;color:var(--royal)}
+.leak-row .lbl{color:var(--ink-2);font-size:15.5px}
+.leak-row .val{font-weight:700;font-size:17px;color:var(--royal)}
+.leak-row.hl{background:transparent;border-top:1px solid var(--line-soft);margin:0;padding:13px 0}
+.leak-row.hl .lbl{color:var(--ink-2)}
+.leak-row.hl .val{font-family:var(--font-body);font-size:17px;color:var(--magenta)}
+.stats{background:#fff}
+.stat .n{font-weight:700;color:var(--royal);font-size:clamp(30px,3.6vw,44px)}
+.pain-grid,.steps{border-radius:18px;overflow:hidden}
+.mrow,.seat-card,.story,.plan,.coach,.tablewrap,.cand,.more{border-radius:18px}
+.pain h3{font-weight:700;font-size:19px;color:var(--royal)}
+.goal{background:var(--paper-2);color:var(--ink);border:1px solid var(--line-soft);border-radius:18px}
+.goal p{font-weight:700;font-size:clamp(19px,2.4vw,24px);color:var(--royal)}
+.seat-card .sc-head h3{font-weight:700;font-size:22px;color:var(--royal)}
+.story .quote{font-weight:700;font-size:21px;color:var(--royal)}
+.story-stats div .sn,.plan .price .amt,.addon-price .now,.step .sn{font-weight:700;color:var(--royal)}
+.story-stats div .sn{font-size:22px}
+.plan h3{font-weight:700;font-size:23px;color:var(--royal)}
+.plan .price .amt{font-size:34px}
+.addon{background:var(--paper-2);color:var(--ink);border:1px solid var(--line-soft);border-radius:18px}
+.addon-top h3{font-weight:700;font-size:22px;color:var(--royal)}
+.addon-price .now{font-size:26px}
+.agent{background:#fff}
+.agent .an{color:var(--royal)}
+.step .sn{font-size:32px;color:var(--purple)}
+.chip{background:var(--paper-2);border-color:transparent;color:var(--royal)}
+.cand.vip{border-color:rgba(126,0,176,.35);box-shadow:0 24px 54px -42px rgba(72,0,104,.55)}
+.cand-av{background:var(--purple);font-family:var(--font-body);font-weight:700;font-size:16px}
+.cand h3{font-weight:700;font-size:20px;color:var(--royal)}
+.cand-facts{color:var(--purple)}
+.final .sched a{color:var(--magenta)}
+.final .email a{color:var(--royal)}
+footer .foot-meta a{color:var(--royal)}
 @media (max-width:900px){
   .hero-grid,.seat,.why-grid{grid-template-columns:1fr;gap:40px}
   .stats-grid{grid-template-columns:repeat(2,1fr);gap:28px 20px}
@@ -270,6 +341,16 @@ footer{background:var(--aubergine);color:var(--ink-2-on-dark);padding:48px 0 54p
 }
 @media (max-width:900px){.cand-grid,.more-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.cand-grid,.more-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .topbar{padding-top:10px}
+  .topbar .wrap{border-radius:24px;padding:10px 14px;min-height:0;gap:10px;margin:0 10px;width:auto}
+  .cobrand{gap:10px;min-width:0;max-width:100%}
+  .rl-logo{height:30px}
+  .client-mark{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  .client-mark b{font-size:14.5px}
+  .client-logo{height:30px;max-width:120px}
+  .call-pill{width:100%;justify-content:center;padding:10px 16px;font-size:13.5px}
+}
 `;
 
 /* -------- small render helpers -------- */
@@ -581,6 +662,28 @@ const eyebrow = (n, label) => `    <span class="eyebrow"><span class="num">${n}<
 const preparedFor = (d, sep) =>
   d.contact && d.contact.name ? `${d.contact.name}${sep}${d.client.name}` : d.client.name;
 
+// Real Remote Latinos logo, embedded so each page is a single self-contained file.
+const RL_LOGO = (() => {
+  try {
+    const b = require("fs").readFileSync(require("path").join(__dirname, "assets", "rl-logo.webp"));
+    return "data:image/webp;base64," + b.toString("base64");
+  } catch (e) { return ""; }
+})();
+
+function rlMark() {
+  return RL_LOGO
+    ? `<img class="rl-logo" src="${RL_LOGO}" alt="Remote Latinos">`
+    : `<span class="mono-r">R</span><span class="wordmark">Remote Latinos<small>Talent Hunt</small></span>`;
+}
+
+function clientMark(d) {
+  const logo = d.client.logo;
+  if (logo && /^https:\/\/[^\s"'<>]+$/i.test(logo)) {
+    return `<img class="client-logo" src="${logo}" alt="${d.client.name}">`;
+  }
+  return `<b>${d.client.short}</b>${d.client.suffix ? " " + d.client.suffix : ""}`;
+}
+
 function sectionHeader(d) {
   const pill = d.call && d.call.dayLabel
     ? `\n    <a class="call-pill" href="#next"><span class="dot"></span> ${d.call.dayLabel} &middot; ${d.call.time}</a>`
@@ -588,9 +691,9 @@ function sectionHeader(d) {
   return `<header class="topbar">
   <div class="wrap">
     <div class="cobrand">
-      <span class="mark"><span class="mono-r">R</span><span class="wordmark">Remote Latinos<small>Talent Hunt</small></span></span>
+      <span class="mark">${rlMark()}</span>
       <span class="cross">&times;</span>
-      <span class="client-mark"><b>${d.client.short}</b>${d.client.suffix ? " " + d.client.suffix : ""}</span>
+      <span class="client-mark">${clientMark(d)}</span>
     </div>${pill}
   </div>
 </header>`;
@@ -914,7 +1017,7 @@ function render(input, opts = {}) {
 <meta name="description" content="A co-branded offer page prepared for ${forWhom} by Remote Latinos, ahead of a scheduled call." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>${CSS}</style>
 </head>
 <body>
