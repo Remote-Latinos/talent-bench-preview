@@ -121,12 +121,13 @@ does this only when `bench.vip` is still all placeholders: hand-picked cards
 always win. Candidate text is escaped, names are cut to "First L.", and only
 http(s) video links are kept.
 
-### Match Engine response contract (to request in AI Studio)
+### Match Engine response contract (live since 2026-12-23)
 
 ```json
 {
   "url": "https://…/p/<token>",
   "roleMatched": true,
+  "roleMatchedCandidates": 1,
   "candidates": [
     {
       "name": "Ana G.",
@@ -137,7 +138,8 @@ http(s) video links are kept.
       "yearsExperience": 4,
       "summary": "One or two sentences on what they did.",
       "skills": ["Zendesk", "HubSpot"],
-      "videoUrl": "https://…"
+      "videoUrl": "https://…",
+      "illustrative": false
     }
   ]
 }
@@ -148,6 +150,13 @@ Only `name` is required per candidate; empty fields are left off the card.
 prospect JSON in this repo, so a full name, email or phone would end up in
 git history even though the page never shows them.
 Order = best match first.
+
+`illustrative: true` marks a pre-approved profile from another seat, used to
+fill up to 3 cards when the requested role has too few. The page then labels
+those cards "Example · other seat", and if every card is one, it drops "People
+who fit your <role> seat" for "The caliber we hire". `roleMatchedCandidates`
+counts the cards that do match the role. The response also carries `token`
+and `url`: never store either in this repo.
 
 **4–8 · GitHub › Make an API Call** (repo `Remote-Latinos/talent-bench-preview`)
 
