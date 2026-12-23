@@ -1,8 +1,24 @@
 # GHL → draft offer page (Make scenario spec)
 
-Status: **designed, not built.** The scenario goes in the **Remote Latinos Make
-account**, which is not connected yet. The repo side is ready: the lean
-template, the review gate, and draft previews on `prospect/*` branches.
+Status: **active** since 2026-12-23. First end-to-end run passed on a real
+booking (Beachside Rentals, 2026-12-23). Make scenario
+"Talent Bench Preview | Paid Ads booking -> prospect page draft | v1 (DRAFT)"
+(id 5125205, Remote Latinos org, team 186014). GHL sends to it from both
+paid-ads workflows: Paid Ads - Lead "Demo + Intro Call Booked" Talent Hunt
+(calendar Hire Your In-House A-Players VA Team) and Paid Ads - Lead "Pro Team
+Demo Call Booked" (copy of DP) (calendar ... Pro Team). Make needs GitHub
+organization access for Remote-Latinos (granted 2026-12-23 under Authorized
+OAuth Apps), or module 8 fails with 403.
+
+**As built** (module ids in Make): 1 webhook · 3 set variables, gated by the
+filter `contact_source` contains "Remote Latinos Ads" AND revenue
+(`What is your approximately MONTHLY revenues?`) exists and is not
+"Below 10k/m" AND a role exists · 4 Match Engine request body · 5 HTTP POST
+intake (HTTP errors do not stop the run) · 6 prospect file (Create JSON) ·
+7–10 GitHub ref, branch, file, PR · 11 Gmail notice to Daniel. Role = first
+value of `What type of role do you need right now?`; bookingId =
+`calendar.appointmentId`; call start = `calendar.startTime` read in
+`calendar.selectedTimezone`. Do not use the `Source` field: it is not reliable.
 
 ## Flow
 
@@ -88,7 +104,7 @@ become placeholders so the build blocks until someone fills them:
   "preparedDate": "{{formatDate(now; \"MMMM D, YYYY\")}}",
   "scheduleUrl": "<RL reschedule URL>",
   "email": "esteban@remotelatinos.com",
-  "matchEngine": { "candidates": {{2b.data.candidates}}, "pageUrl": "{{2b.data.url}}" },
+  "matchEngine": { "candidates": {{2b.data.candidates}} },
   "bench": { "vip": [ 3 × the placeholder card from _new-prospect-lean.json ] }
 }
 ```
@@ -98,7 +114,8 @@ repo and are not shown on the page; `_source.ghlContactId` is enough to look
 the contact up.
 
 Pass the candidates array through untouched; do not map it field by field in
-Make. At build time `build.js` turns `matchEngine.candidates` into the
+Make. Do **not** store the response's `url`: the `/p/<token>` link opens a
+page with candidates, and the token is its only protection. At build time `build.js` turns `matchEngine.candidates` into the
 "Examples of fit" cards (first 5 → `bench.vip`, next 6 → `bench.more`). It
 does this only when `bench.vip` is still all placeholders: hand-picked cards
 always win. Candidate text is escaped, names are cut to "First L.", and only
