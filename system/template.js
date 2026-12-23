@@ -1008,7 +1008,9 @@ function sectionFooter(d) {
 //   full (default) — the call-notes page; every section renders if its data is present.
 //   lean ("layout": "lean") — booking basics + bench examples; see applyLean().
 // Sections without data are left out and the numbered eyebrows renumber.
-// opts.draft: unapproved preview: adds noindex and a DRAFT banner (build.js --preview only).
+// opts.draft: unapproved preview: adds a DRAFT banner (build.js --preview only).
+// Every page is noindex: each one names a real prospect and is meant only for
+// people who have the link, never for search results.
 function render(input, opts = {}) {
   let d = Object.assign({}, input, { call: deriveCall(input.call) });
   if (d.layout === "lean") d = applyLean(d);
@@ -1038,7 +1040,8 @@ function render(input, opts = {}) {
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />${opts.draft ? '\n<meta name="robots" content="noindex, nofollow" />' : ""}
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
 <title>${opts.draft ? "[DRAFT] " : ""}${d.client.short} × Remote Latinos</title>
 <meta name="description" content="A co-branded offer page prepared for ${forWhom} by Remote Latinos, ahead of a scheduled call." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />

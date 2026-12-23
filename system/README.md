@@ -57,7 +57,7 @@ in. Daniel fills it in as the last step, together with `review.approvedAt`
 (YYYY-MM-DD). Until then `npm run build`, which is what Cloudflare runs, skips
 the page and deletes any old output for it, so nothing unapproved goes live. To
 review a draft locally, run `npm run preview`. It builds drafts with a pink
-"DRAFT — NOT APPROVED" banner and `noindex`. Never deploy preview output.
+"DRAFT — NOT APPROVED" banner. Never deploy preview output. Every page, approved or not, is `noindex` (meta tag plus an `X-Robots-Tag` header): they name real prospects and stay out of search results.
 
 > **The manual approval is temporary, for the MVP.** It exists because the
 > bench cards are still picked by hand, and because of the project rule that
