@@ -15,7 +15,7 @@
    "review.approvedBy" is filled in (Daniel's explicit OK). Without it the
    page is skipped, and any old output for it is deleted, so Cloudflare never
    publishes an unapproved page. --preview builds drafts anyway, with a
-   DRAFT banner and noindex, for review on your own machine. Never use
+   DRAFT banner, for review on your own machine. Never use
    --preview in the Cloudflare build command. (On Cloudflare, preview mode
    switches on by itself only for branches named prospect/*.)
    ===================================================================== */
@@ -118,6 +118,8 @@ if (only) {
 // also keeps dist/ non-empty, which Cloudflare Pages needs to deploy.
 fs.mkdirSync(DIST, { recursive: true });
 fs.writeFileSync(path.join(DIST, "_redirects"), "/ https://remotelatinos.com/ 302\n", "utf8");
+// Same rule as the page's robots meta tag, sent as a header on every file.
+fs.writeFileSync(path.join(DIST, "_headers"), "/*\n  X-Robots-Tag: noindex, nofollow\n", "utf8");
 
 console.log(`Building ${files.length} page(s)${PREVIEW ? " — PREVIEW: drafts included, do not deploy" : ""}:`);
 const tally = { built: 0, skipped: 0, failed: 0 };
