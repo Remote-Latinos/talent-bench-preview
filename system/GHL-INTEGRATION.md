@@ -1,12 +1,14 @@
 # GHL → draft offer page (Make scenario spec)
 
-Status: **built, inactive** (2026-12-22). Make scenario
+Status: **active** since 2026-12-23. First end-to-end run passed on a real
+booking (Beachside Rentals, 2026-12-23). Make scenario
 "Talent Bench Preview | Paid Ads booking -> prospect page draft | v1 (DRAFT)"
 (id 5125205, Remote Latinos org, team 186014). GHL sends to it from both
 paid-ads workflows: Paid Ads - Lead "Demo + Intro Call Booked" Talent Hunt
 (calendar Hire Your In-House A-Players VA Team) and Paid Ads - Lead "Pro Team
-Demo Call Booked" (copy of DP) (calendar ... Pro Team). Before activating:
-paste `PROSPECT_INTAKE_SECRET` into module 5 and run one end-to-end test.
+Demo Call Booked" (copy of DP) (calendar ... Pro Team). Make needs GitHub
+organization access for Remote-Latinos (granted 2026-12-23 under Authorized
+OAuth Apps), or module 8 fails with 403.
 
 **As built** (module ids in Make): 1 webhook · 3 set variables, gated by the
 filter `contact_source` contains "Remote Latinos Ads" AND revenue
