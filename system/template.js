@@ -524,21 +524,35 @@ function applyLean(src) {
   const role = d.seat.roleTitle;
   const call = d.call && d.call.longLabel;
 
+  // bench.mix comes from fillBenchFromMatchEngine: "direct" (all cards match
+  // the role), "mixed", or "illustrative" (none do: examples from other seats).
+  // Never title other-seat profiles as a fit for the requested role.
+  const mix = (d.bench && d.bench.mix) || "direct";
+  const allOther = mix === "illustrative";
+
   d.hero = Object.assign({
-    headlineHtml: `The caliber of <em>${role}</em> we&rsquo;d bring to ${co}.`,
-    subHtml: `Before we talk, meet a few people from our bench who fit this seat &mdash; near-native English, vetted, and pre-approved by our team. They show what &ldquo;great&rdquo; looks like for ${co}.`,
+    headlineHtml: allOther
+      ? `The caliber of <em>talent</em> we&rsquo;d bring to ${co}.`
+      : `The caliber of <em>${role}</em> we&rsquo;d bring to ${co}.`,
+    subHtml: allOther
+      ? `Before we talk about your ${role} seat, meet a few people from our bench &mdash; near-native English, vetted, and pre-approved by our team. They show the level we hire at for ${co}.`
+      : `Before we talk, meet a few people from our bench who fit this seat &mdash; near-native English, vetted, and pre-approved by our team. They show what &ldquo;great&rdquo; looks like for ${co}.`,
     cta1: { label: "See the examples", href: "#bench" },
     cta2: { label: call ? "About our call" : "Book a call", href: "#next" },
     checklist: [
-      "Hand-picked examples of fit for this seat",
+      allOther ? "Hand-picked examples of the caliber we hire" : "Hand-picked examples of fit for this seat",
       "Near-native English, screened before you meet anyone",
       "A hire at work in 7&ndash;10 days",
     ],
   }, d.hero);
   d.stats = d.stats || LEAN_STATS;
   d.bench = Object.assign({
-    title: `People who fit your ${role} seat.`,
-    intro: "Hand-picked from our bench and pre-approved by our team. They are examples of fit &mdash; so you can see the caliber we hire &mdash; not a promise that these specific people are available.",
+    title: allOther ? "The caliber we hire, from our bench." : `People who fit your ${role} seat.`,
+    intro: allOther
+      ? `Pre-approved people from other seats on our bench. They show the English, polish and vetting you can expect &mdash; your ${role} is hunted for your seat after our call. Examples of caliber, not a promise that these specific people are available.`
+      : mix === "mixed"
+        ? "Hand-picked from our bench and pre-approved by our team. Cards marked &ldquo;other seat&rdquo; come from other roles, to show the caliber we hire. Examples, not a promise that these specific people are available."
+        : "Hand-picked from our bench and pre-approved by our team. They are examples of fit &mdash; so you can see the caliber we hire &mdash; not a promise that these specific people are available.",
     note: "Names shortened for privacy. Your finalists are hunted for your seat after the call.",
   }, d.bench);
   d.steps = d.steps || LEAN_STEPS;
@@ -565,7 +579,9 @@ function applyLean(src) {
    escaped here; links must be http(s); names are cut to "First L." for privacy.
    Expected shape (to confirm with the AI Studio change):
      matchEngine.candidates[] = { name, role, country, city?, englishLevel,
-       yearsExperience, summary, skills[], videoUrl? }                      */
+       yearsExperience, summary, skills[], videoUrl?, illustrative }
+   illustrative: true = pre-approved but from another seat (Match Engine fills
+   with these when the role has too few). Older files without it = direct.   */
 const VIP_MAX = 5, MORE_MAX = 6;
 const isHole = v => typeof v === "string" && /\[\[.*?\]\]/.test(v);
 const onlyHoles = cards => !has(cards) || cards.every(c => !c || isHole(c.name));
@@ -601,13 +617,23 @@ function fillBenchFromMatchEngine(d) {
   d.bench = d.bench || {};
   let used = 0;
   if (onlyHoles(d.bench.vip)) {
-    d.bench.vip = cands.slice(0, VIP_MAX).map(candidateToCard);
-    used = d.bench.vip.length;
-    const rest = cands.slice(VIP_MAX, VIP_MAX + MORE_MAX);
+    // "illustrative" (Match Engine) = pre-approved, but from another seat.
+    const other = c => c.illustrative === true;
+    const ordered = cands.filter(c => !other(c)).concat(cands.filter(other));
+    const vip = ordered.slice(0, VIP_MAX);
+    d.bench.vip = vip.map(c => {
+      const card = candidateToCard(c);
+      if (other(c)) card.badge = "Example &middot; other seat";
+      return card;
+    });
+    used = vip.length;
+    const nOther = vip.filter(other).length;
+    d.bench.mix = nOther === 0 ? "direct" : nOther === used ? "illustrative" : "mixed";
+    const rest = ordered.slice(VIP_MAX, VIP_MAX + MORE_MAX);
     if (onlyHoles(d.bench.more))
       d.bench.more = rest.map(c => ({ name: esc(shortName(c.name)), role: c.role ? esc(String(c.role)) : "" }));
   }
-  return { used };
+  return { used, mix: d.bench.mix };
 }
 
 /* -------- validation (build.js calls this before rendering) -------- */

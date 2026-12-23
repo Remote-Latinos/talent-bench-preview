@@ -62,6 +62,8 @@ function build(file) {
   }
   const me = fillBenchFromMatchEngine(data);
   if (me.used) console.log(`  · ${file}: ${me.used} bench card(s) filled from the Match Engine`);
+  if (me.mix === "illustrative") console.warn(`  ! ${file}: no bench card matches the requested role; page shows examples from other seats`);
+  else if (me.mix === "mixed") console.warn(`  ! ${file}: some bench cards are from other seats (labeled on the page)`);
   const { errors, warnings } = validate(data);
   const holes = findPlaceholders(data);
   if (holes.length) errors.push(`unfilled [[placeholders]] at: ${holes.join(", ")}`);
