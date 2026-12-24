@@ -12,7 +12,8 @@
      node system/build.js --preview    # also build unapproved drafts (local only)
 
    Review gate: a lean page ("layout": "lean") is built only once
-   "review.approvedBy" is filled in (Daniel's explicit OK). Without it the
+   "review.approvedBy" is filled in (by Make for auto-published paid-ads pages,
+   or by hand). Without it the
    page is skipped, and any old output for it is deleted, so Cloudflare never
    publishes an unapproved page. --preview builds drafts anyway, with a
    DRAFT banner, for review on your own machine. Never use

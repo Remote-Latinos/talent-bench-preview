@@ -53,33 +53,20 @@ How a GHL booking becomes a draft page (Make → GitHub pull request → Cloudfl
 preview) is specified in [`GHL-INTEGRATION.md`](GHL-INTEGRATION.md).
 
 **Review gate.** A lean page is built only when `review.approvedBy` is filled
-in. Daniel fills it in as the last step, together with `review.approvedAt`
-(YYYY-MM-DD). Until then `npm run build`, which is what Cloudflare runs, skips
+in, together with `review.approvedAt` (YYYY-MM-DD). Pages from paid-ads
+bookings are **auto-published** (since 2026-12-24): Make fills both fields and
+merges once the Cloudflare check passes (see `GHL-INTEGRATION.md`). Pages
+made by hand still need someone to fill them in. Until then `npm run build`, which is what Cloudflare runs, skips
 the page and deletes any old output for it, so nothing unapproved goes live. To
 review a draft locally, run `npm run preview`. It builds drafts with a pink
 "DRAFT — NOT APPROVED" banner. Never deploy preview output. Every page, approved or not, is `noindex` (meta tag plus an `X-Robots-Tag` header): they name real prospects and stay out of search results.
 
-> **The manual approval is temporary, for the MVP.** It exists because the
-> bench cards are still picked by hand, and because of the project rule that
-> nothing goes client-facing without Daniel's explicit OK (`CLAUDE.md`). The
-> goal is that it is no longer needed once the system is fully ready.
->
-> Not built yet: there is **no notification** when a new draft is created. The
-> GHL → Make → JSON flow does not exist yet. When it is built, Make should
-> notify Daniel (email or Slack) right after it creates the draft JSON, with the
-> company, the role and what is still missing.
->
-> **When to remove or automate the gate (all must hold):**
-> 1. Bench examples are selected automatically by role (phase 2), from the
->    maintained VIP pre-approved list, with guaranteed fallback examples.
-> 2. The generic lean copy is locked with Esteban's wording.
-> 3. A run of auto-generated pages has been reviewed with no corrections needed.
-> 4. Daniel (and Esteban) explicitly decide to change the `CLAUDE.md` rule.
->
-> How, once decided: either Make sets `review.approvedBy` to `"auto"` when the
-> page meets those conditions (recognised role, 3–5 VIP cards), or the
-> `isApproved()` check in `build.js` is removed. Until then, do not let Make
-> fill in `review.approvedBy`.
+> **Auto-publish (2026-12-24).** Daniel decided, at Esteban's request, that
+> paid-ads pages publish without his approval. The gate is now the sales team:
+> each page is posted in Slack #sales-call-prep, and they decide whether to
+> share it with the prospect before the call. Pages are `noindex` and the
+> domain root redirects to remotelatinos.com, so nobody reaches a page without
+> its link.
 
 In the full layout, every section is optional too. A section with no data is left
 out, and the numbered eyebrows renumber themselves.
@@ -120,7 +107,7 @@ one answers), pricing estimates, the year-one cost table, and the FAQ.
 - **Logos:** the co-brand lockup uses a text/monogram stand-in. Swap in the real
   Remote Latinos + client logos (inline SVG for artifacts; normal `<img>` when
   deployed to a real host).
-- **Sign-off:** anything client-facing goes out only with Daniel's explicit OK.
+- **Sign-off:** paid-ads pages auto-publish; the sales team decides whether to share each one. Anything else client-facing goes out only with Daniel's explicit OK.
 
 ## Hosting (still to confirm)
 

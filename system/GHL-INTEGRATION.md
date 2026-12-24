@@ -1,8 +1,9 @@
 # GHL → draft offer page (Make scenario spec)
 
-Status: **active** since 2026-12-23. First end-to-end run passed on a real
-booking (Beachside Rentals, 2026-12-23). Make scenario
-"Talent Bench Preview | Paid Ads booking -> prospect page draft | v1 (DRAFT)"
+Status: **active** since 2026-12-23; **auto-publish since 2026-12-24**. First
+end-to-end run passed on a real booking (Beachside Rentals, 2026-12-23). Make
+scenario
+"Talent Bench Preview | Paid Ads booking -> offer page (auto-publish) + #sales-call-prep | v2"
 (id 5125205, Remote Latinos org, team 186014). GHL sends to it from both
 paid-ads workflows: Paid Ads - Lead "Demo + Intro Call Booked" Talent Hunt
 (calendar Hire Your In-House A-Players VA Team) and Paid Ads - Lead "Pro Team
@@ -15,7 +16,13 @@ filter `contact_source` contains "Remote Latinos Ads" AND revenue
 (`What is your approximately MONTHLY revenues?`) exists and is not
 "Below 10k/m" AND a role exists · 4 Match Engine request body · 5 HTTP POST
 intake (HTTP errors do not stop the run) · 6 prospect file (Create JSON) ·
-7–10 GitHub ref, branch, file, PR · 11 Gmail notice to Daniel. Role = first
+7–10 GitHub ref, branch, file, PR · 12 wait 150 s · 13 read the
+"Cloudflare Pages" check run on the file commit · 14 router: if the check
+passed, 15 merge (squash) and 17 post the live link in Slack #sales-call-prep
+(RockyBot); otherwise 16 post "not published" with the PR link. Module 6
+fills `review.approvedBy` ("Auto-published by the paid-ads pipeline") and
+`review.approvedAt`, so `main` builds the page. The Gmail notice to Daniel
+was removed on 2026-12-24. Role = first
 value of `What type of role do you need right now?`; bookingId =
 `calendar.appointmentId`; call start = `calendar.startTime` read in
 `calendar.selectedTimezone`. Do not use the `Source` field: it is not reliable.
@@ -34,18 +41,20 @@ GHL: customer books the sales call
             5. GitHub: create branch     prospect/<slug>-<YYYYMMDDHHmm>
             6. GitHub: create file       system/prospects/<slug>.json
             7. GitHub: open pull request → base main
-            8. GitHub: request review    Daniel (= the notification)
-            error handler on 4–8 → email Daniel what failed
-  └─ Cloudflare Pages builds the PR branch → preview URL with DRAFT banner
-  └─ Daniel, in the PR: checks the cards built from the Match Engine (or
-     fills them by hand if it returned none), sets review.approvedBy /
-     approvedAt, merges
+  └─ Cloudflare Pages builds the PR branch (same checks as main)
+  └─ Make, 150 s later: reads the Cloudflare check
+       passed → merges the PR, posts the live link + closer bench link
+                in Slack #sales-call-prep
+       failed → leaves the PR open, posts "not published" + PR link
   └─ main builds → live at offers.remotelatinos.com/<slug>
+  └─ Sales team checks the page and decides whether to share it
 ```
 
 Unfinished pages cannot go live. Any field Make cannot fill is written as a
 `[[placeholder]]`, and `build.js` refuses to build a page that still has one.
-A page without `review.approvedBy` is never built on `main`.
+A page without `review.approvedBy` is never built on `main`. Make only merges
+after the Cloudflare check on the PR passed, so a broken page never reaches
+`main` and never blocks the other pages.
 
 ## 1. GHL workflow (needs a GHL admin)
 
