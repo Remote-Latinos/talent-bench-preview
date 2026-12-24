@@ -27,4 +27,4 @@ Conversation with Daniel can be in Spanish. **Every deliverable is in English** 
 
 - **Match Engine: Google AI Studio is the source of truth. Never push to the production repo from Claude Code.**
 - Map before build; verify IDs from primary sources.
-- Offer pages from paid-ads bookings **auto-publish** (Daniel's decision, 2026-12-24, at Esteban's request). Make posts each one in Slack #sales-call-prep, and the sales team decides whether to share it with the prospect. Anything else client-facing goes out only with Daniel's explicit OK.
+- Offer pages from paid-ads bookings **auto-publish** (Daniel's decision, 2026-12-24, at Esteban's request). Make posts each one in Slack #appt-setting-and-sales-rl, and the sales team decides whether to share it with the prospect. Anything else client-facing goes out only with Daniel's explicit OK.
