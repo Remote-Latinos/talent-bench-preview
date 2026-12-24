@@ -63,7 +63,7 @@ review a draft locally, run `npm run preview`. It builds drafts with a pink
 
 > **Auto-publish (2026-12-24).** Daniel decided, at Esteban's request, that
 > paid-ads pages publish without his approval. The gate is now the sales team:
-> each page is posted in Slack #sales-call-prep, and they decide whether to
+> each page is posted in Slack #appt-setting-and-sales-rl, and they decide whether to
 > share it with the prospect before the call. Pages are `noindex` and the
 > domain root redirects to remotelatinos.com, so nobody reaches a page without
 > its link.

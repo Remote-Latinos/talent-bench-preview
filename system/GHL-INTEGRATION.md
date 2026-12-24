@@ -3,7 +3,7 @@
 Status: **active** since 2026-12-23; **auto-publish since 2026-12-24**. First
 end-to-end run passed on a real booking (Beachside Rentals, 2026-12-23). Make
 scenario
-"Talent Bench Preview | Paid Ads booking -> offer page (auto-publish) + #sales-call-prep | v2"
+"Talent Bench Preview | Paid Ads booking -> offer page (auto-publish) + #appt-setting-and-sales-rl | v2"
 (id 5125205, Remote Latinos org, team 186014). GHL sends to it from both
 paid-ads workflows: Paid Ads - Lead "Demo + Intro Call Booked" Talent Hunt
 (calendar Hire Your In-House A-Players VA Team) and Paid Ads - Lead "Pro Team
@@ -18,8 +18,9 @@ filter `contact_source` contains "Remote Latinos Ads" AND revenue
 intake (HTTP errors do not stop the run) · 6 prospect file (Create JSON) ·
 7–10 GitHub ref, branch, file, PR · 12 wait 150 s · 13 read the
 "Cloudflare Pages" check run on the file commit · 14 router: if the check
-passed, 15 merge (squash) and 17 post the live link in Slack #sales-call-prep
-(RockyBot); otherwise 16 post "not published" with the PR link. Module 6
+passed, 15 merge (squash) and 17 post the live link in Slack #appt-setting-and-sales-rl
+(RockyBot, private channel; tags both closers, Gabriel Kmiec and Omer Bloch, until
+posts can tag the assigned closer); otherwise 16 post "not published" with the PR link. Module 6
 fills `review.approvedBy` ("Auto-published by the paid-ads pipeline") and
 `review.approvedAt`, so `main` builds the page. The Gmail notice to Daniel
 was removed on 2026-12-24. Role = first
@@ -44,7 +45,7 @@ GHL: customer books the sales call
   └─ Cloudflare Pages builds the PR branch (same checks as main)
   └─ Make, 150 s later: reads the Cloudflare check
        passed → merges the PR, posts the live link + closer bench link
-                in Slack #sales-call-prep
+                in Slack #appt-setting-and-sales-rl
        failed → leaves the PR open, posts "not published" + PR link
   └─ main builds → live at offers.remotelatinos.com/<slug>
   └─ Sales team checks the page and decides whether to share it
